@@ -3,6 +3,7 @@
 **One installation. One master skill. Complete engineering knowledge. Intelligent routing. Modular expertise. Multiple AI agents.**
 
 Repository: **https://github.com/SonyLucky7/devforge**  
+Live Website: **https://devforge-8re.pages.dev**  
 Package: `universal-ai-coding` (`uacms`) • Licence: **MIT** • Node.js `>=20` • Zero External Runtime Dependencies
 
 ---
@@ -19,7 +20,7 @@ Instead of manually installing 30–50 separate skill repositories—dealing wit
 6. **Intelligent Progressive-Disclosure Router (75–95% Token Savings):** Classifies complexity (`T1`–`T5`), loads only the 1–4 matching domain modules plus exact on-demand `references/` sections, and phases full-lifecycle builds.
 7. **52 Open-Source Repositories Audited & Synthesized in One Place:** Live GitHub SPDX license and script-surface audits across 52 top ecosystem repos (14,500+ upstream skill files surveyed)—distilled into **100% pure portable Markdown** with zero third-party scripts and zero external runtime dependencies.
 8. **Security-First Installer, Backups, Safe Updates & Clean Uninstall:** Enforces path-traversal & symlink-escape blocking, atomic writes, SHA-256 checksums, prompt-injection scanning, local-modification detection, one-command rollback, `--dry-run`, and manifest-driven uninstall preserving all user files.
-9. **Creative Monochrome Cloudflare Pages Website (`website/`):** Pure paper-and-ink editorial broadsheet site (`devforge-uacms.pages.dev` — zero neon, zero 3D, zero email addresses) featuring code-strip typographic proof bars, Brain's interactive 9-step ladder, Before/After proof panels, all 10 quantified discipline matrices, live Skill Router, all 26 expandable skills, 14-agent table, and interactive CLI + install-time builder.
+9. **Creative Monochrome Cloudflare Pages Website (`website/`):** Live at **https://devforge-8re.pages.dev** (zero neon, zero 3D, zero email addresses) featuring code-strip typographic proof bars, Brain's interactive 9-step ladder, Before/After proof panels, all 10 quantified discipline matrices, live Skill Router, all 26 expandable skills, 14-agent table, and interactive CLI + install-time builder.
 
 ---
 
@@ -157,24 +158,20 @@ flowchart LR
 
 ---
 
-## Deploying the Website on Cloudflare Pages
+## Live Website & Cloudflare Pages Deployment
 
-This repository includes a complete, zero-build static website in [`website/`](website/) with production security headers ([`website/_headers`](website/_headers)), redirects ([`website/_redirects`](website/_redirects)), and Cloudflare configuration ([`website/wrangler.jsonc`](website/wrangler.jsonc)).
+Live site: **https://devforge-8re.pages.dev**
 
-### Option 1: Cloudflare Pages Git Integration (Recommended)
-1. Open Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select `SonyLucky7/devforge`.
-3. Configure build settings:
-   - **Project name:** `devforge-uacms` (or `devforge`)
-   - **Production branch:** `main`
-   - **Build command:** *(leave empty — pure static site)*
-   - **Build output directory:** `website`
-4. Click **Save and Deploy**.
+This repository includes the complete, zero-build static website in [`website/`](website/) with production security headers ([`website/_headers`](website/_headers)) and redirects ([`website/_redirects`](website/_redirects)).
 
-### Option 2: Direct CLI Deployment via Wrangler
+### Redeploy via Wrangler CLI
 ```bash
-npx wrangler pages deploy website --project-name devforge-uacms
+npx wrangler pages deploy website --project-name devforge --branch main
 ```
+
+### Or Connect Git Auto-Deploys in Cloudflare Dashboard
+1. Cloudflare Dashboard → **Workers & Pages** → select **`devforge`** → connect `SonyLucky7/devforge`.
+2. **Production branch:** `main` • **Build command:** *(empty)* • **Build output directory:** `website`.
 
 ---
 
