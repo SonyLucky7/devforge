@@ -37,8 +37,10 @@ describe('Compiled CLI end-to-end integration', () => {
     expect(agentsOut).toContain('experimental');
 
     const skillsOut = runCli(['list-skills'], sandbox);
-    expect(skillsOut).toContain('24 modules');
+    expect(skillsOut).toContain('26 modules');
     expect(skillsOut).toContain('brain');
+    expect(skillsOut).toContain('human-craft');
+    expect(skillsOut).toContain('editorial-web-craft');
     expect(skillsOut).toContain('context-engineering');
 
     const routeJson = JSON.parse(runCli(['route', '--json', 'Build a Next.js website'], sandbox));

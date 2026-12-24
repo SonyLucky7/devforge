@@ -6,7 +6,7 @@ metadata:
   module: ui-ux-engineering
   tier: domain
   version: "1.0.0"
-  references: "references/github-repositories/distilled-patterns.md"
+  references: "references/technology-guides/ui-ux-design-catalog.md, references/github-repositories/distilled-patterns.md"
 ---
 
 # UI/UX Engineering (Anti-Generic Craft System)
@@ -24,8 +24,9 @@ Reject generic "AI-template" interfaces (default Inter + purple gradient hero + 
 2. **Typography & Visual Hierarchy:**
    - Pair an expressive display/heading typeface with a legible body typeface (and monospace for metrics/code) — establish clear scale ratios, tight display tracking (`-0.02em` to `-0.04em`), comfortable body measure (`60–75ch`), and `tabular-nums` for aligned data/prices.
    - Use whitespace, weight contrast, and alignment to create clear focal points instead of wrapping every element in heavy borders or drop shadows.
-3. **Color Calibration & Contrast:**
-   - Use 1 dominant neutral surface family, 1 disciplined brand accent, and explicit semantic status colors (never arbitrary neon gradients or uncalibrated dark-mode pure `#000`/`#fff` glare).
+3. **Color Calibration, Zero AI Colors & Zero Neon Colors (Mandatory):**
+   - **Strictly banned by default:** AI purple/violet/indigo gradients, neon cyan/electric magenta/acid lime/phosphor green accents, glowing neon `box-shadow` halos, dark neon mesh backgrounds, and oversaturated rainbow badges.
+   - Use 1 calm neutral surface family (paper white, alabaster, warm stone, matte charcoal, slate), **1 restrained, matte, low-saturation architectural accent** (e.g., deep slate navy `#1F3A5F`, muted forest `#1E4D3B`, graphite ink `#18181B`, muted terracotta `#9A3B26`), and explicit semantic status colors.
    - Enforce WCAG 2.2 AA contrast ratios (>= 4.5:1 normal text, >= 3:1 large text & UI controls) across both light and dark themes.
 
 ## Layouts, Motion, 2D/3D & Visual Artifacts

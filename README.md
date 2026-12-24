@@ -11,15 +11,15 @@ Package: `universal-ai-coding` (`uacms`) • Licence: **MIT** • Node.js `>=20`
 
 Instead of manually installing 30–50 separate skill repositories—dealing with duplicate rules, broken Python/shell plugins, context-window bloat, and unaudited third-party scripts—**DevForge stores everything in one self-contained repository** and gives any compatible AI coding agent complete software-engineering capabilities through a single terminal command:
 
-1. **Brain — 20+ Year Principal Engineer Orchestrator (`skills/brain/SKILL.md`):** Sits above all 23 specialist skills with a mandatory 9-step thinking loop (Recall Memory → Understand → Risks → Simplest Approach → Route → Build → Test → Security Check → Final Review), 6 real-experience rules (Trade-offs first, 5-lens failure thinking, Ponytail least-code, Karpathy surgical discipline, fresh verification proof, Token/API money rule), and persistent project memory (`.uacms/memory.md`).
-2. **Automatic AI Coding Agent Detection:** Scans your machine automatically for **14 AI coding agents** (Claude Code, Google Antigravity, Cursor, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Roo Code, Antigravity CLI, Continue, Zed AI, and Universal AgentSkills) and pre-selects the ones you already use.
-3. **Interactive Terminal Skill Selector:** Right inside your terminal, choose the **complete 24-skill library (`brain` + 23 domains)**, a **curated engineering preset** (`fullstack-web`, `mobile-backend`, `game-dev`, `ai-security`, `core-only`), or **cherry-pick individual skills** to install.
-4. **Dynamic Install-Time & Disk Estimator:** Before making any filesystem change, displays exact file count, disk estimate, and **estimated install time** (with a helpful time-saving notice if a large install takes longer, plus actual measured elapsed time on completion).
-5. **Intelligent Progressive-Disclosure Router (75–95% Token Savings):** Automatically classifies any task (`T1` Trivial through `T5` Security/Incident), loads only the 1–4 matching domain modules plus exact on-demand `references/` sections, and switches to phased loading for full-lifecycle systems—never wasting context tokens on an entire monolith.
-6. **Complete Software Engineering Mastery Across 24 Modular Skills:** Covers Brain Orchestration, Product Discovery, Spec-Driven Planning, System Architecture & Diagrams, Frontend, Backend, Full-Stack, Anti-AI-Slop UI/UX & Slides, Mobile, Desktop, Game Dev across 12 Engines, APIs & Stripe Payments, Databases, AI/RAG/MCP/Evals, OWASP/ASVS Security & Authorized Inspection, Testing & QA, Debugging & Performance, DevOps & Cloud, Deployment & Scaling, Context Engineering (Headroom compression + Caveman concise mode + compaction checkpoints), Humanized Documentation, Code Review, WCAG 2.2 AA Accessibility, and Legacy Modernization.
-7. **52 Open-Source Repositories Audited & Synthesized in One Place:** Live GitHub SPDX license and script-surface audits across 52 top ecosystem repos (14,500+ upstream skill files surveyed)—distilled into **100% pure portable Markdown** with zero third-party scripts, zero plugin breakage, and full legal compliance.
-8. **Security-First Installer, Backups, Safe Updates & Clean Uninstall:** Enforces path-traversal & symlink-escape blocking, atomic temp-file writes, SHA-256 release checksums, prompt-injection scanning, local-modification detection before updates, one-command rollback, `--dry-run` simulation, and manifest-driven uninstall that preserves every user-created file and custom rule.
-9. **Built-In Cloudflare Pages Website (`website/`):** Ships a zero-build, hardened static product site (`devforge-uacms.pages.dev` — clean URL with zero personal email addresses) featuring a live in-browser Skill Router playground, interactive Domain Deep-Dive Explorer, CLI command + install-time builder, filterable 24-skill catalog, and 14-agent matrix.
+1. **Brain — 20+ Year Principal Engineer Orchestrator (`skills/brain/SKILL.md`):** Sits above all 25 specialist skills with a mandatory 9-step thinking loop (Recall Memory → Understand → 5-Lens Failure Test → Simplest Approach → Route → Surgical Build → Test → Security Check → Final Review), 6 real-experience rules, and persistent project memory (`.uacms/memory.md`).
+2. **Human Craft (`skills/human-craft/SKILL.md`) & Editorial Web Craft (`skills/editorial-web-craft/SKILL.md`):** Blocks **52 documented visual, copywriting, code, and doc AI tells** (zero AI purple/violet gradients, zero neon glows, zero 3D gimmicks, zero buzzword fluff) and teaches creative monochrome broadsheet web craft (numbered rails, code-strip typographic proof bars, Before/After panels, escalation ladders).
+3. **Automatic AI Coding Agent Detection:** Scans your machine automatically for **14 AI coding agents** (Claude Code, Google Antigravity, Cursor, OpenAI Codex, Gemini CLI, GitHub Copilot, OpenCode, Windsurf, Cline, Roo Code, Antigravity CLI, Continue, Zed AI, and Universal AgentSkills) and pre-selects the ones you already use.
+4. **Interactive Terminal Skill Selector:** Right inside your terminal, choose the **complete 26-skill library**, a **curated engineering preset** (`fullstack-web`, `mobile-backend`, `game-dev`, `ai-security`, `core-only`), or **cherry-pick individual skills** to install.
+5. **Dynamic Install-Time & Disk Estimator:** Before writing any file, shows exact file count, disk size, and **estimated install time** (plus actual elapsed time on completion).
+6. **Intelligent Progressive-Disclosure Router (75–95% Token Savings):** Classifies complexity (`T1`–`T5`), loads only the 1–4 matching domain modules plus exact on-demand `references/` sections, and phases full-lifecycle builds.
+7. **52 Open-Source Repositories Audited & Synthesized in One Place:** Live GitHub SPDX license and script-surface audits across 52 top ecosystem repos (14,500+ upstream skill files surveyed)—distilled into **100% pure portable Markdown** with zero third-party scripts and zero external runtime dependencies.
+8. **Security-First Installer, Backups, Safe Updates & Clean Uninstall:** Enforces path-traversal & symlink-escape blocking, atomic writes, SHA-256 checksums, prompt-injection scanning, local-modification detection, one-command rollback, `--dry-run`, and manifest-driven uninstall preserving all user files.
+9. **Creative Monochrome Cloudflare Pages Website (`website/`):** Pure paper-and-ink editorial broadsheet site (`devforge-uacms.pages.dev` — zero neon, zero 3D, zero email addresses) featuring code-strip typographic proof bars, Brain's interactive 9-step ladder, Before/After proof panels, all 10 quantified discipline matrices, live Skill Router, all 26 expandable skills, 14-agent table, and interactive CLI + install-time builder.
 
 ---
 
@@ -108,14 +108,16 @@ See [docs/supported-agents.md](docs/supported-agents.md) for detection signals, 
 
 ---
 
-## Complete 24-Module Engineering Skill Library
+## Complete 26-Module Engineering Skill Library
 
-- **Top-Level Meta-Skill (1):** `brain` — **20+ Year Principal Engineer Orchestrator** (trade-offs, 5-lens failure modes, 9-step thinking loop, specialist routing, token/money guard, final sign-off, persistent `.uacms/memory.md` + `skills/brain/references/decision-checklists.md`)
+- **Top-Level Meta-Skills (2):**
+  - `brain` — **20+ Year Principal Engineer Orchestrator** (9-step thinking loop, trade-offs, 5-lens failure stress test, specialist routing, token/money guard, persistent `.uacms/memory.md`)
+  - `human-craft` — **Zero AI Tells** (52 visual, copywriting, code, and doc detectors; bans AI purple/neon colors and robotic prose)
 - **Core Disciplines (8):** `product-engineering`, `planning-and-requirements`, `system-architecture`, `security-engineering`, `testing-and-qa`, `debugging-and-performance`, `context-engineering`, `code-review`
-- **Engineering Domains (11):** `frontend-engineering`, `backend-engineering`, `fullstack-engineering`, `ui-ux-engineering`, `api-integrations`, `database-engineering`, `devops-and-cloud`, `deployment-and-scaling`, `documentation-engineering`, `accessibility`, `maintenance-and-modernization`
+- **Engineering Domains (12):** `editorial-web-craft` *(creative zero-3D, zero-neon monochrome broadsheet web design)*, `frontend-engineering`, `backend-engineering`, `fullstack-engineering`, `ui-ux-engineering`, `api-integrations`, `database-engineering`, `devops-and-cloud`, `deployment-and-scaling`, `documentation-engineering`, `accessibility`, `maintenance-and-modernization`
 - **Specialized Domains (4):** `mobile-engineering`, `desktop-engineering`, `game-engineering`, `ai-engineering`
 
-*(You can also install `brain` standalone with `npx skills add SonyLucky7/devforge --skill brain`, or install the full suite via `npx universal-ai-coding install`.)*
+*(Install standalone skills like `npx skills add SonyLucky7/devforge --skill brain` or `--skill human-craft`, or install the full suite via `npx universal-ai-coding install`.)*
 
 ---
 
@@ -124,7 +126,7 @@ See [docs/supported-agents.md](docs/supported-agents.md) for detection signals, 
 | Engineering Area | What It Covers & Teaches Your AI Coding Agent | Modules & Guides |
 | :--- | :--- | :--- |
 | **Frontend Engineering** | HTML5, CSS3, JavaScript, TypeScript, React, Next.js App Router (RSC/SSR/Streaming), Vue 3, Nuxt, Angular (Standalone/Signals), Svelte 5/SvelteKit, Astro Islands, Remix/React Router, Tailwind CSS, composable `shadcn/ui` & Radix/Base UI primitives, async waterfall elimination, bundle splitting, state hierarchy, browser APIs, Core Web Vitals (`LCP`, `INP`, `CLS`), and PWAs | `frontend-engineering`, `references/technology-guides/web-frameworks.md` |
-| **UI/UX & Design Craft** | Anti-AI-slop visual direction (no generic templates/purple glow defaults), 3-layer design tokens (Primitive → Semantic → Component), intentional typography pairing & hierarchy, WCAG 2.2 AA contrast calibration, mobile-first responsive grids, micro-interactions, GPU-composited motion (`prefers-reduced-motion`), 2D/3D web interfaces, animated HTML slide decks, editorial HTML+SVG technical diagrams, UX audits, and interface redesigns | `ui-ux-engineering`, `accessibility`, `references/github-repositories/distilled-patterns.md` |
+| **UI/UX & Design Craft** | **18 curated visual aesthetic styles**, **24 WCAG 2.2 AA contrast-verified color palettes** (12 dark + 12 light with exact hex ramps), **16 typography pairings** (Display + Body + Mono), 3-layer design tokens (Primitive → Semantic → Component), **8 mandatory interactive UI states**, **12 anti-AI-slop detector rules** (no generic purple hero defaults or cliché copy), **10 editorial HTML+SVG diagram & interactive slide blueprints**, micro-interactions, GPU-composited motion (`prefers-reduced-motion`), 2D/3D web UI, UX audits, and interface redesigns | `ui-ux-engineering`, `accessibility`, `references/technology-guides/ui-ux-design-catalog.md` |
 | **Backend & Full-Stack** | Node.js, NestJS, Express, Fastify, Hono, Cloudflare Workers & Durable Objects, Python (FastAPI, Django, Flask), Go, Java (Spring Boot), PHP (Laravel), Ruby on Rails, .NET (ASP.NET Core), Rust (Axum/Actix); clean layered services, edge schema validation, uniform RFC 9457 errors, auth/RBAC/sessions, CSRF, realtime SSE/WebSockets, presigned file uploads, Redis caching, and durable background queues | `backend-engineering`, `fullstack-engineering`, `references/technology-guides/backend-runtimes.md` |
 | **APIs & Third-Party Integrations** | Contract-first REST + OpenAPI 3.1, GraphQL (DataLoader + complexity limits), gRPC/Protobuf, WebSockets, non-breaking API versioning, OAuth 2.0 + PKCE / OIDC / JWT verification, rate limiting (`429` + `Retry-After`), raw-body HMAC webhook verification with replay protection, Stripe checkout/PaymentIntents/billing webhooks, idempotency keys, and timeout/jittered-retry HTTP adapters | `api-integrations`, `references/technology-guides/backend-runtimes.md` |
 | **Database Engineering** | PostgreSQL, Supabase (Auth, Row-Level Security with indexed columns & cached `auth.uid()`, Realtime, Edge Functions), Neon (serverless pooling & branching), MySQL, SQLite (WAL), MongoDB (schema validation & ESR indexes), Redis (TTLs & eviction), Firebase/Firestore Security Rules, DynamoDB, Prisma, Drizzle ORM, `EXPLAIN (ANALYZE, BUFFERS)` slow-query tuning, `CONCURRENTLY` indexing, expand-contract zero-downtime migrations, PITR backups, and replication | `database-engineering`, `references/technology-guides/databases-and-orms.md` |
@@ -185,9 +187,9 @@ npm run verify
 Runs the complete verification pipeline:
 1. `npm run typecheck` (`tsc --noEmit`) — 0 TypeScript errors
 2. `npm run build` (`tsc -p tsconfig.json`) — clean ESM build
-3. `npm run validate:skills` — 25 skills verified (`SKILL.md` + `brain` + 23 domains) against AgentSkills v1 spec & token budgets
+3. `npm run validate:skills` — 27 skills verified (`SKILL.md` + `brain` + `human-craft` + `editorial-web-craft` + 23 domains) against AgentSkills v1 spec & token budgets
 4. `npm run audit:security` — 0 findings, 0 scripts inside skill payloads
-5. `npm test` — 9 Vitest suites (38 tests including all 15 automated evaluation scenarios)
+5. `npm test` — 9 Vitest suites (39 tests including all 15 automated evaluation scenarios)
 6. `npm run test:compat` — 14/14 AI coding agent sandboxes verified end-to-end
 
 ---

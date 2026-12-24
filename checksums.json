@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T10:17:14.532Z",
+  "generatedAt": "2026-12-24T10:33:16.101Z",
   "algorithm": "sha256",
   "files": {
-    "SKILL.md": "8e0e15a57ed7d6663988dc958ac1f54ece4891e7782cb553e9eb9d3b3a8163e1",
+    "SKILL.md": "a1f1228a6a40905d3fb705d883ae879299fe88e662c1aa32e98c70d5079a11b8",
     "agents/agent-registry.json": "19713f72b6c31aebd001387e096406adc832fe60ed03b290f6dc9a1431a0cb2c",
     "agents/templates/agent-skills-wrapper.md": "6e4decc78f215f1740f974784632d673b7b845a377b64eb04dcb220064b9d85e",
     "agents/templates/agents-md-pointer.md": "b70c3b4ee7d2d73fc68ea6d7f986fe55475703f66be49c506e3a5bfeccfc9bab",
@@ -29,15 +29,16 @@
     "references/technology-guides/desktop-platforms.md": "6e17ccca03f167be1fcd63ea5bfdfe29a0f3cc92ccc54004c6f680a78fdd0cb6",
     "references/technology-guides/game-engines.md": "9a7625c6b6ce293065e5b885933f3554be53e76f0161640428986ddb4bb55502",
     "references/technology-guides/mobile-platforms.md": "85673c52df8ed0c07db23e8222adb9e092a105636ea45690bd432a2b41f0829c",
+    "references/technology-guides/ui-ux-design-catalog.md": "e130f07ee65479e132d10afe730aa5686c10a91cf8a55860444bb431b2a4f224",
     "references/technology-guides/web-frameworks.md": "affc34b5803de4b305036d93155375abf957569e3026cbcf2c579b7362a8fc2e",
     "references/token-and-model-guides/llm-internals-and-context-budgeting.md": "323bc3bc553b15c6d6178f79ed4797e53e77fc9eb48688c814827953b12fd400",
     "skills/accessibility/SKILL.md": "ede7f33e2826381fa32d730c652aa7afc7a82c61b87786ec881504b0b2f02bf4",
     "skills/ai-engineering/SKILL.md": "f8cb0d40d42c9bfb51eb5b8f0cb534ec06089a40f00ed673e981c582e3e7f7d4",
     "skills/api-integrations/SKILL.md": "b8bb41562db6e1ca5183a6b029f965312a1fbd6a0e7204dae5316d1b9205c8dd",
     "skills/backend-engineering/SKILL.md": "81724d5fe37d7bd5cebb4a4ed5aa6d37608a5dcd92f08998b5d16b6c70e23b40",
-    "skills/brain/SKILL.md": "070e7990a0d3688076ef1de6191ca41132582ce92db169f72c3899471deab6ec",
+    "skills/brain/SKILL.md": "360f47b12c4244461308c1bef4f71cf42fe26b21abcf36ced52b3c0bc707145f",
     "skills/brain/references/decision-checklists.md": "2be89a17c916d0d26db852aabbe1d48f414e9657625d09949ab792009a71a629",
-    "skills/catalog.json": "04d41e8cd917a26626f1cc4ea149c8ade349ce302a078a9247e100a829e81c2a",
+    "skills/catalog.json": "2464cc5e67d3d2cd6687a0eb187a68a37b2c76b71a4557852aed62cbf8e5dbd3",
     "skills/code-review/SKILL.md": "0105180fd4e696d312bfca4e4c483a6d6ee300c0fef5d117c35d4ad8838242d5",
     "skills/context-engineering/SKILL.md": "beaaac7210204167663d5c606d3e1bce1d3c8cf5b60f948001b7a4379b730088",
     "skills/database-engineering/SKILL.md": "1a22f0605782c1e6bbafcf4904f9e94d821f7fc55d04dbd34550ddaf479473c8",
@@ -46,9 +47,13 @@
     "skills/desktop-engineering/SKILL.md": "d51ab5876f40c261c083fc8e153e121f79d43a2e30a4a4d1ab6d04191eec68d8",
     "skills/devops-and-cloud/SKILL.md": "7082714b2ed4b20bb3897cad9c1af9ac8209a406d4927f31c1c27cfb8b578bc6",
     "skills/documentation-engineering/SKILL.md": "1c8346aa45985e7781faf6be6f30645560af6e1cada8c86d9c10062695e6c395",
+    "skills/editorial-web-craft/SKILL.md": "bbbb4669072749a57da85a08c799a095fe061af6a8997e45cbe1b70ce73e6ed2",
+    "skills/editorial-web-craft/references/creative-patterns.md": "d91982c27c63157e2c81ea8363ec92c9bf83efb685c690ea44a4461ef81fadad",
     "skills/frontend-engineering/SKILL.md": "6b800f1e3d5eb2feb41e270f02da3450a2fabd3cbdd23136032777cd0f35f9fc",
     "skills/fullstack-engineering/SKILL.md": "7bec8c26663ed897468a6323f9780ff42995466355cbde6857a5711fdc997e7d",
     "skills/game-engineering/SKILL.md": "5fae8820d1bf0f0b0a8529042257d2329cc0985109b6fc4be44167c209e30cfc",
+    "skills/human-craft/SKILL.md": "f4d47518966f1d9e7606a47622a67e5143bd3e88de0f274646602ed0f32b4375",
+    "skills/human-craft/references/ai-tells-field-guide.md": "716a6878e89f64dc41e7b1b1f23e77deaf113717015ff3c86e70e8aa80e5929f",
     "skills/maintenance-and-modernization/SKILL.md": "1f08e6ad581ccf5361383f92d55664047d139f669dd49d09ca7874bbfad746c3",
     "skills/mobile-engineering/SKILL.md": "1c858958bab56214271a0e1c687d84538027c8732e6c1c3111eb9105ebcbf01e",
     "skills/planning-and-requirements/SKILL.md": "ef1310e4f963a446f0576a5ae670702e4ed4ddbf7113243c14d6337341041088",
@@ -56,6 +61,6 @@
     "skills/security-engineering/SKILL.md": "ccbdda970c095b1baff3f30353eba7ef88993ca12a9eeee86a15575b516d91f7",
     "skills/system-architecture/SKILL.md": "db6e6d0af7fed1cdff017e54faa7dbc2ce353682cf023489ef0df66194c65030",
     "skills/testing-and-qa/SKILL.md": "ad937d972dc2b5cc28c1c25269f6e5db11423270d4efb80cb691f7b2fc997a00",
-    "skills/ui-ux-engineering/SKILL.md": "17b31ded12f0c8a1f59137a05b094db7ad8fc9db1afdade0fc12dd12667a50f4"
+    "skills/ui-ux-engineering/SKILL.md": "78499564e8afd601b2c2955eddfdf96aa83b1fa330e1453ea09dcdc619ed6538"
   }
 }

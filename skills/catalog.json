@@ -15,6 +15,30 @@
       "upstreamSources": ["obra/superpowers", "DietrichGebert/ponytail", "garrytan/gstack", "thedotmack/claude-mem", "addyosmani/agent-skills"]
     },
     {
+      "id": "human-craft",
+      "name": "Human Craft (Zero AI Tells)",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Deep-researched anti-AI-slop enforcement across UI design (zero AI/neon colors), natural human copywriting, idiomatic human code, and crisp docs (52 AI-tell detectors).",
+      "keywords": ["human craft", "humanize", "no ai", "ai tells", "ai slop", "anti ai", "no neon", "no ai colors", "natural writing", "clean ui", "human quality"],
+      "references": ["skills/human-craft/references/ai-tells-field-guide.md"],
+      "estimatedTokens": 850,
+      "estimatedSizeKb": 18,
+      "upstreamSources": ["blader/humanizer", "pbakaus/impeccable", "Leonxlnx/taste-skill", "Nutlope/hallmark", "DietrichGebert/ponytail"]
+    },
+    {
+      "id": "editorial-web-craft",
+      "name": "Editorial Web Craft (No 3D / No Neon)",
+      "tier": "domain",
+      "defaultEnabled": true,
+      "summary": "Creative monochrome broadsheet web design without 3D or neon: numbered rails, typographic code-strip bars, Before/After proof panels, escalation ladders, and instant vanilla playgrounds.",
+      "keywords": ["editorial web", "monochrome", "no 3d", "no neon", "creative website", "ponytail style", "broadsheet", "typographic chart", "before after", "minimalist web", "cloudflare pages"],
+      "references": ["skills/editorial-web-craft/references/creative-patterns.md"],
+      "estimatedTokens": 800,
+      "estimatedSizeKb": 16,
+      "upstreamSources": ["DietrichGebert/ponytail", "Nutlope/hallmark", "pbakaus/impeccable", "cathrynlavery/diagram-design"]
+    },
+    {
       "id": "product-engineering",
       "name": "Product Engineering",
       "tier": "core",
@@ -93,7 +117,7 @@
       "defaultEnabled": true,
       "summary": "Intentional visual direction, design systems, tokens, typography, color, motion, 2D/3D interfaces, UX audits, redesigns, and anti-generic-AI craft.",
       "keywords": ["ui", "ux", "design", "design system", "tokens", "typography", "color", "wireframe", "layout", "responsive", "animation", "motion", "micro-interaction", "redesign", "landing page", "interface", "visual", "3d web", "slides", "presentation", "video", "svg diagram", "e-commerce", "ecommerce"],
-      "references": ["references/github-repositories/distilled-patterns.md"],
+      "references": ["references/technology-guides/ui-ux-design-catalog.md", "references/github-repositories/distilled-patterns.md"],
       "estimatedTokens": 900,
       "estimatedSizeKb": 20,
       "upstreamSources": ["nextlevelbuilder/ui-ux-pro-max-skill", "pbakaus/impeccable", "Leonxlnx/taste-skill", "Nutlope/hallmark", "anthropics/skills", "heygen-com/hyperframes", "zarazhangrui/frontend-slides", "cathrynlavery/diagram-design"]

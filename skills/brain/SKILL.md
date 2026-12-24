@@ -41,7 +41,7 @@ Execute in order on every task (scaled to `core/task-classifier.md` tier):
 
 | Task Signal | Route To Specialist(s) | Mandatory Brain Gate |
 | :--- | :--- | :--- |
-| UI, layout, branding, redesign, slides | `ui-ux-engineering`, `frontend-engineering`, `accessibility` | Anti-AI-slop check + WCAG AA + responsive check |
+| UI, layout, branding, redesign, slides | `ui-ux-engineering`, `human-craft`, `frontend-engineering`, `accessibility` | Clean UI + zero AI/neon colors + zero AI tells + WCAG AA |
 | API, server, webhooks, integrations | `backend-engineering`, `api-integrations` | Contract schema + uniform errors + timeouts |
 | Login, auth, payments, PII, user data | `security-engineering` (**ALWAYS**) + domain skill | Object-level authz (IDOR) + negative 401/403 tests |
 | Schema, migrations, slow queries | `database-engineering`, `debugging-and-performance` | `EXPLAIN (ANALYZE, BUFFERS)` + rollback safety |

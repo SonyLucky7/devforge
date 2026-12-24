@@ -1,16 +1,17 @@
 # Skills Catalog
 
-UACMS ships **24 modular engineering skills** (`brain` top-level principal engineer orchestrator + 23 domain `skills/<id>/SKILL.md` modules) backed by **14 deep on-demand reference guides**, synthesizing verified engineering disciplines across **52 audited open-source repositories**.
+UACMS ships **26 modular engineering skills** (`brain` + `human-craft` + `editorial-web-craft` + 23 domain `skills/<id>/SKILL.md` modules) backed by **17 deep on-demand reference guides**, synthesizing verified engineering disciplines across **52 audited open-source repositories**.
 
 Run `npx universal-ai-coding list-skills` at any time to inspect the live catalog from your terminal.
 
 ---
 
-## Core Engineering Modules & Brain Orchestrator (9)
+## Core Engineering Modules, Brain & Human Craft (10)
 
 | Module ID | Purpose | Primary Reference |
 | :--- | :--- | :--- |
 | `brain` | **20+ Yr Principal Engineer Orchestrator** — trade-off evaluation, 5-lens failure-mode stress test, 9-step thinking loop, specialist routing, least-code & surgical discipline, token/cost governance, final sign-off, and persistent project memory (`.uacms/memory.md`) | `skills/brain/references/decision-checklists.md` |
+| `human-craft` | **Zero AI Tells** — 52 visual, copywriting, code, and documentation AI-tell detectors enforcing matte non-neon design, natural human prose, and idiomatic human code | `skills/human-craft/references/ai-tells-field-guide.md` |
 | `product-engineering` | Discovery, MVP slicing, user journeys, onboarding, growth/SEO/positioning, instrumentation | `references/github-repositories/distilled-patterns.md` |
 | `planning-and-requirements` | Spec-driven development, RFCs, acceptance criteria, milestone slicing, risk registers | `references/github-repositories/distilled-patterns.md` |
 | `system-architecture` | Modular monoliths vs microservices, DDD, Clean/Hexagonal, ADRs, resilience, codebase graphs, architecture diagrams | `references/architecture-patterns/distributed-and-clean-architecture.md` |

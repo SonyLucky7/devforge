@@ -41,6 +41,16 @@ describe('UACMS master skill router', () => {
     expect(res.references).toContain('skills/brain/references/decision-checklists.md');
   });
 
+  it('routes anti-AI-slop and editorial monochrome website requests to human-craft and editorial-web-craft', () => {
+    const hc = routeTask('Audit my website and copy for AI tells and no neon colors');
+    expect(hc.modules.map((m) => m.id)).toContain('human-craft');
+    expect(hc.references).toContain('skills/human-craft/references/ai-tells-field-guide.md');
+
+    const ew = routeTask('Build a creative monochrome editorial web landing page with no 3d and no neon');
+    expect(ew.modules.map((m) => m.id)).toContain('editorial-web-craft');
+    expect(ew.references).toContain('skills/editorial-web-craft/references/creative-patterns.md');
+  });
+
   it('respects progressive disclosure token budgets and enabled module subsets', () => {
     const focused = routeTask('Optimize a slow PostgreSQL query');
     expect(focused.tokenSavingsPercent).toBeGreaterThanOrEqual(75);

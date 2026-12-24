@@ -35,15 +35,17 @@ describe('Agent compatibility registry and skill catalog validation', () => {
     expect(getExperimentalAgents(registry).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('validates all 24 modular domain skills (including brain) + root SKILL.md against AgentSkills v1 spec', () => {
+  it('validates all 26 modular domain skills (including brain, human-craft, editorial-web-craft) + root SKILL.md', () => {
     const catalog = loadSkillCatalog();
-    expect(catalog.modules).toHaveLength(24);
+    expect(catalog.modules).toHaveLength(26);
     expect(catalog.modules[0]?.id).toBe('brain');
+    expect(catalog.modules[1]?.id).toBe('human-craft');
+    expect(catalog.modules[2]?.id).toBe('editorial-web-craft');
     expect(getSkillPresets(catalog).length).toBeGreaterThanOrEqual(5);
 
     const validation = validateSkillsRepository();
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(validation.checkedSkills).toBe(25);
+    expect(validation.checkedSkills).toBe(27);
   });
 });

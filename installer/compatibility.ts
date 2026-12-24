@@ -71,6 +71,7 @@ export function getSkillPresets(catalog: SkillCatalog): SkillPreset[] {
       moduleIds: Array.from(
         new Set([
           ...coreIds,
+          'editorial-web-craft',
           'frontend-engineering',
           'backend-engineering',
           'fullstack-engineering',
