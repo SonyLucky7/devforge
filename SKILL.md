@@ -7,7 +7,7 @@ metadata:
   version: "1.0.0"
   shortName: "UACMS"
   repository: "https://github.com/SonyLucky7/devforge"
-  modules: "23"
+  modules: "24"
 ---
 
 # Universal AI Coding Master Skill (UACMS)
@@ -20,6 +20,7 @@ UACMS is a self-contained, text-first engineering system with zero external runt
 
 ## Activation Protocol (Follow in Order)
 
+0. **Think with `brain` first** (`skills/brain/SKILL.md`): operate as a calm 20+ year principal engineer — check project memory (`.uacms/memory.md`), evaluate trade-offs & failure modes, and never jump straight to code.
 1. **Classify the task** using [core/task-classifier.md](core/task-classifier.md) (Tier 1 Trivial through Tier 5 Full Lifecycle / Incident).
 2. **Route to the minimal module set** using [core/master-router.md](core/master-router.md) and load **only** the required `skills/<module>/SKILL.md` files (typically 1–4 for focused tasks; phased loading for full-lifecycle builds).
 3. **Apply core engineering discipline** from [core/engineering-principles.md](core/engineering-principles.md) and the 8-phase lifecycle in [core/workflow-engine.md](core/workflow-engine.md).
@@ -48,6 +49,7 @@ UACMS is a self-contained, text-first engineering system with zero external runt
 ## Modular Domain Catalog (Load On Demand Only)
 
 ### Core Discipline Modules
+- `skills/brain/SKILL.md` — **20+ Yr Principal Engineer Orchestrator** (trade-offs, failure modes, routing oversight, money/token rule, persistent project memory)
 - `skills/product-engineering/SKILL.md` — Product discovery, scoping, user journeys, growth, KPIs
 - `skills/planning-and-requirements/SKILL.md` — Spec-driven development, RFCs, acceptance criteria, milestones
 - `skills/system-architecture/SKILL.md` — System design, ADRs, DDD, Clean/Hexagonal, distributed resilience, codebase graphs, architecture diagrams

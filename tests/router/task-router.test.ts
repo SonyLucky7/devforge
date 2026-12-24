@@ -34,6 +34,13 @@ describe('UACMS master skill router', () => {
     expect(ids).toContain('testing-and-qa');
   });
 
+  it('routes principal-engineer trade-off and project memory requests to brain', () => {
+    const res = routeTask('Act as brain principal engineer: review architecture trade-offs and update project memory');
+    const ids = res.modules.map((m) => m.id);
+    expect(ids).toContain('brain');
+    expect(res.references).toContain('skills/brain/references/decision-checklists.md');
+  });
+
   it('respects progressive disclosure token budgets and enabled module subsets', () => {
     const focused = routeTask('Optimize a slow PostgreSQL query');
     expect(focused.tokenSavingsPercent).toBeGreaterThanOrEqual(75);

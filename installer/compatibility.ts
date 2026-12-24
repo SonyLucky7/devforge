@@ -136,7 +136,7 @@ export function getSkillPresets(catalog: SkillCatalog): SkillPreset[] {
     {
       id: 'core-only',
       name: 'Core Engineering Essentials (Lightweight)',
-      description: '8 core discipline modules only (product, planning, architecture, security, testing, debugging, context, review)',
+      description: 'Brain orchestrator + 8 core discipline modules (brain, product, planning, architecture, security, testing, debugging, context, review)',
       moduleIds: coreIds,
     },
   ];

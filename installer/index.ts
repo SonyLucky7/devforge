@@ -325,7 +325,7 @@ program
 
 program
   .command('list-skills')
-  .description('List all 23 modular engineering skills bundled inside UACMS')
+  .description('List all 24 modular engineering skills (Brain + 23 domains) bundled inside UACMS')
   .action(() => {
     const catalog = loadSkillCatalog();
     console.log(pc.bold(pc.cyan(`\nUACMS Skill Catalog (${catalog.modules.length} modules)\n`)));

@@ -3,6 +3,18 @@
   "version": "1.0.0",
   "modules": [
     {
+      "id": "brain",
+      "name": "Brain (20+ Yr Principal Engineer)",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Top-level 20+ year principal engineer orchestrator: trade-off analysis, failure-mode stress testing, specialist routing, least-code & surgical discipline, token/cost governance, final sign-off, and persistent project memory.",
+      "keywords": ["brain", "principal engineer", "architect", "trade-offs", "tradeoffs", "decision", "strategy", "mentor", "senior review", "failure mode", "project memory", "orchestrator", "master brain"],
+      "references": ["skills/brain/references/decision-checklists.md"],
+      "estimatedTokens": 850,
+      "estimatedSizeKb": 16,
+      "upstreamSources": ["obra/superpowers", "DietrichGebert/ponytail", "garrytan/gstack", "thedotmack/claude-mem", "addyosmani/agent-skills"]
+    },
+    {
       "id": "product-engineering",
       "name": "Product Engineering",
       "tier": "core",

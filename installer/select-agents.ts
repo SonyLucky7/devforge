@@ -37,7 +37,7 @@ export async function runInteractiveInstaller(opts: {
   p.note(
     `${pc.bold('Your complete AI engineering toolkit.')}\n` +
       `One installation. Every development discipline.\n` +
-      pc.dim('Self-contained • 23 modular skills • 52 audited repos • Zero third-party scripts'),
+      pc.dim(`Self-contained • ${catalog.modules.length} modular skills (incl. Brain) • 52 audited repos • Zero third-party scripts`),
     'Welcome to UACMS'
   );
 
@@ -187,7 +187,7 @@ export async function runInteractiveInstaller(opts: {
         {
           value: 'custom-pick',
           label: 'Select individual skills to install right here in terminal',
-          hint: 'Pick exact modules from the 23-skill list (core router always stays active)',
+          hint: `Pick exact modules from the ${catalog.modules.length}-skill list (core router always stays active)`,
         },
         {
           value: 'preset',

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T10:06:14.654Z",
+  "generatedAt": "2026-12-24T10:17:14.532Z",
   "algorithm": "sha256",
   "files": {
-    "SKILL.md": "f9c85f6262d15554a07ef73b5463737ebd6d0e5cf58f65b2843abc97b43659b1",
+    "SKILL.md": "8e0e15a57ed7d6663988dc958ac1f54ece4891e7782cb553e9eb9d3b3a8163e1",
     "agents/agent-registry.json": "19713f72b6c31aebd001387e096406adc832fe60ed03b290f6dc9a1431a0cb2c",
     "agents/templates/agent-skills-wrapper.md": "6e4decc78f215f1740f974784632d673b7b845a377b64eb04dcb220064b9d85e",
     "agents/templates/agents-md-pointer.md": "b70c3b4ee7d2d73fc68ea6d7f986fe55475703f66be49c506e3a5bfeccfc9bab",
@@ -35,7 +35,9 @@
     "skills/ai-engineering/SKILL.md": "f8cb0d40d42c9bfb51eb5b8f0cb534ec06089a40f00ed673e981c582e3e7f7d4",
     "skills/api-integrations/SKILL.md": "b8bb41562db6e1ca5183a6b029f965312a1fbd6a0e7204dae5316d1b9205c8dd",
     "skills/backend-engineering/SKILL.md": "81724d5fe37d7bd5cebb4a4ed5aa6d37608a5dcd92f08998b5d16b6c70e23b40",
-    "skills/catalog.json": "f85ae17e125dc20216b59b58987d6d4883db094c69b2fb4aaad7f6614e51e55d",
+    "skills/brain/SKILL.md": "070e7990a0d3688076ef1de6191ca41132582ce92db169f72c3899471deab6ec",
+    "skills/brain/references/decision-checklists.md": "2be89a17c916d0d26db852aabbe1d48f414e9657625d09949ab792009a71a629",
+    "skills/catalog.json": "04d41e8cd917a26626f1cc4ea149c8ade349ce302a078a9247e100a829e81c2a",
     "skills/code-review/SKILL.md": "0105180fd4e696d312bfca4e4c483a6d6ee300c0fef5d117c35d4ad8838242d5",
     "skills/context-engineering/SKILL.md": "beaaac7210204167663d5c606d3e1bce1d3c8cf5b60f948001b7a4379b730088",
     "skills/database-engineering/SKILL.md": "1a22f0605782c1e6bbafcf4904f9e94d821f7fc55d04dbd34550ddaf479473c8",
