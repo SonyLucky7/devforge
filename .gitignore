@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.uacms-backup/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

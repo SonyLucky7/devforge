@@ -1,0 +1,88 @@
+{
+  "name": "universal-ai-coding",
+  "version": "1.0.0",
+  "description": "Universal AI Coding Master Skill (UACMS) — One installation. One master skill. Complete engineering knowledge, intelligent routing, and multi-agent support.",
+  "license": "MIT",
+  "type": "module",
+  "author": "SonyLucky7 & UACMS Contributors",
+  "homepage": "https://github.com/SonyLucky7/devforge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SonyLucky7/devforge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SonyLucky7/devforge/issues"
+  },
+  "keywords": [
+    "ai-coding",
+    "agent-skills",
+    "uacms",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "github-copilot",
+    "opencode",
+    "windsurf",
+    "cline",
+    "roo-code",
+    "continue",
+    "skill-router",
+    "context-engineering"
+  ],
+  "bin": {
+    "universal-ai-coding": "./dist/installer/index.js",
+    "uacms": "./dist/installer/index.js"
+  },
+  "main": "./dist/installer/index.js",
+  "types": "./dist/installer/index.d.ts",
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "ATTRIBUTION.md",
+    "REPOSITORY_CATALOG.md",
+    "LICENCE_AUDIT.md",
+    "SECURITY_AUDIT.md",
+    "core",
+    "skills",
+    "references",
+    "agents/agent-registry.json",
+    "agents/templates",
+    "docs",
+    "checksums.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx installer/index.ts",
+    "start": "node dist/installer/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:skills": "tsx scripts/validate-skills.ts",
+    "audit:security": "tsx scripts/security-audit.ts",
+    "update:checksums": "tsx scripts/update-skills.ts --write-checksums",
+    "test:compat": "tsx scripts/compatibility-test.ts",
+    "verify": "npm run typecheck && npm run build && npm run validate:skills && npm run audit:security && npm test && npm run test:compat",
+    "prepublishOnly": "npm run verify"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "commander": "^14.0.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

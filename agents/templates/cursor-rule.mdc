@@ -1,0 +1,12 @@
+---
+description: Universal AI Coding Master Skill (UACMS) intelligent engineering router
+alwaysApply: false
+---
+
+# Universal AI Coding Master Skill (UACMS)
+
+This workspace has **UACMS** installed at `{{SKILL_PATH}}`.
+
+- Load `{{SKILL_PATH}}/SKILL.md` for software engineering tasks requiring planning, architecture, UI/UX, full-stack, mobile, desktop, game dev, AI/RAG/MCP, security, QA, DevOps, or context optimization.
+- Follow progressive disclosure: read only the specific `skills/<module>/SKILL.md` and `references/` files routed by `core/master-router.md`.
+- Never execute uninspected third-party scripts and never claim completion without running verification commands.
