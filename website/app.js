@@ -30,6 +30,159 @@
   });
 
   // =========================================================================
+  // Matte Monochrome Theme Toggle (Light Warm-Paper <-> Dark Matte Charcoal)
+  // =========================================================================
+  const themeToggle = document.getElementById('theme-toggle');
+  const rootEl = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode) {
+    const isDark = mode === 'dark';
+    rootEl.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.textContent = isDark ? 'Light' : 'Dark';
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#0E1013' : '#F7F5F0');
+    }
+  }
+
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('devforge-theme');
+  } catch {
+    savedTheme = null;
+  }
+  const initialTheme =
+    savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+  applyTheme(initialTheme);
+
+  themeToggle?.addEventListener('click', () => {
+    const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem('devforge-theme', next);
+    } catch {
+      // ignore storage restriction
+    }
+  });
+
+  // =========================================================================
+  // Hero Install Mode Switcher (Honest Working Commands First)
+  // =========================================================================
+  const INSTALL_MODES = {
+    skills: {
+      cmd: 'npx skills add SonyLucky7/devforge',
+      note: 'Works immediately against GitHub via <code>vercel-labs/skills</code>. For the interactive 7-step installer, switch to <strong>Full 7-Step CLI</strong>.',
+    },
+    git: {
+      cmd: 'git clone https://github.com/SonyLucky7/devforge.git && cd devforge && npm install && npm run build && node dist/installer/index.js install',
+      note: 'Runs the full interactive 7-step terminal wizard (auto-detect agents, pick skills, SHA-256 verify, backups, rollback) directly from GitHub source.',
+    },
+    npm: {
+      cmd: 'npx universal-ai-coding install',
+      note: '<strong>Pre-publish notice:</strong> package name <code>universal-ai-coding</code> is reserved/verified available on npm but not published yet. Use <strong>Skills CLI</strong> or <strong>GitHub</strong> today.',
+    },
+  };
+
+  let activeInstallMode = 'skills';
+  const heroCmdText = document.getElementById('hero-cmd-text');
+  const heroCmdNote = document.getElementById('hero-cmd-note');
+  const heroCmdCopy = document.getElementById('hero-cmd-copy');
+
+  function setInstallMode(mode) {
+    const cfg = INSTALL_MODES[mode] || INSTALL_MODES.skills;
+    activeInstallMode = mode;
+    if (heroCmdText) {
+      heroCmdText.innerHTML = `<span class="prompt-sign">$</span> ${escapeHtml(cfg.cmd)}`;
+    }
+    if (heroCmdNote) {
+      heroCmdNote.innerHTML = cfg.note;
+    }
+    document.querySelectorAll('[data-install-mode]').forEach((btn) => {
+      const isAct = btn.getAttribute('data-install-mode') === mode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+  }
+
+  document.querySelectorAll('[data-install-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setInstallMode(btn.getAttribute('data-install-mode') || 'skills'));
+  });
+  bindCopy(heroCmdCopy, () => (INSTALL_MODES[activeInstallMode] || INSTALL_MODES.skills).cmd);
+
+  // =========================================================================
+  // Header Navigation: Accessible Mobile Drawer + Clean Scroll-Spy
+  // =========================================================================
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  function setMobileNav(open) {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? 'Close' : 'Menu';
+    mobileNav.hidden = !open;
+  }
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      setMobileNav(!isOpen);
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileNav(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setMobileNav(false);
+        navToggle.focus();
+      }
+    });
+  }
+
+  const desktopNavLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  if (desktopNavLinks.length > 0 && 'IntersectionObserver' in window) {
+    const sections = desktopNavLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    const clearActiveNav = () => {
+      desktopNavLinks.forEach((a) => {
+        a.classList.remove('is-active');
+        a.removeAttribute('aria-current');
+      });
+    };
+
+    const heroEl = document.getElementById('top');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.target === heroEl && e.isIntersecting) || window.scrollY < 180) {
+          clearActiveNav();
+          return;
+        }
+        const visible = entries.filter((entry) => entry.target !== heroEl && entry.isIntersecting);
+        if (visible.length === 0) return;
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const id = `#${visible[0].target.id}`;
+        desktopNavLinks.forEach((a) => {
+          const active = a.getAttribute('href') === id;
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+    );
+    if (heroEl) observer.observe(heroEl);
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  // =========================================================================
   // 02 Brain Interactive 9-Step Principal Engineer Ladder
   // =========================================================================
   const BRAIN_RUNGS = [
@@ -41,7 +194,7 @@
     { num: '06', title: 'Build in Small Surgical Slices', tag: 'Karpathy rule', body: 'Surfaces assumptions upfront, edits only required lines, avoids drive-by refactors, and rejects placeholder TODO stubs in shipped paths.', rule: 'Surgical rule: minimal diff without ever cutting validation, error handling, or security.' },
     { num: '07', title: 'Run Fresh Verification Commands', tag: 'Proof gate', body: 'Runs typecheck, build, unit/integration/E2E tests, and compatibility sandboxes after the final edit and inspects real exit codes.', rule: 'Iron law: never claim "done" or "fixed" without fresh passing command output.' },
     { num: '08', title: 'Security & Variant Audit', tag: 'Fail closed', body: 'Checks object-level authorization (IDOR), injection, path traversal, symlink escapes, SSRF, secrets, and scans sibling routes for the same bug class.', rule: 'Security gate: zero uninspected scripts; explicit confirmation before sensitive ops.' },
-    { num: '09', title: 'Human-Craft Audit & Memory Update', tag: 'Zero AI tells', body: 'Audits final UI, prose, code, and docs against 52 AI tells (zero neon/AI colors, zero buzzwords, zero narrating comments), then records durable lessons in project memory.', rule: 'Final senior sign-off: ships only when it looks and reads genuinely human-engineered.' },
+    { num: '09', title: 'Human-Craft & Full-Site Visual Bug-Hunter QA', tag: '0 defects gate', body: 'Audits final UI, copy, and code against 52 AI tells AND runs the full-site visual crawler across every tab and 3 viewports (1440/1024/360) — sending any text collision, cell overflow, navbar clutter, or tiny font straight back to the dev agent to fix until 0 defects remain.', rule: 'Final senior sign-off: ships only at 0 visual defects and records durable lessons in project memory.' },
   ];
 
   const ladderEl = document.getElementById('brain-ladder');
@@ -146,11 +299,27 @@ app.get('/api/files/:name', (req, res) => {
 In today's fast-paced digital landscape, our seamless,
 robust, and scalable platform isn't just a tool — it's
 a paradigm shift empowering teams to unlock potential!`,
-      after: `One install. 26 modular skills. 14 coding agents.
-Run \`npx universal-ai-coding install\`. It detects installed
-agents, hashes 56 files with SHA-256, and writes offline
-in under 1 second.`,
+      after: `One install. 32 modular pure-Markdown skills.
+Run \`npx skills add SonyLucky7/devforge\`. Hashes 67
+files with SHA-256, verified across 39 Vitest tests
+and 14 isolated agent sandboxes.`,
       delta: 'Result: Passes Competitor Swap Test • 0 banned AI buzzwords • 100% verifiable facts',
+    },
+    {
+      id: 'bughunter',
+      label: 'Bug-Hunter QA',
+      before: `/* Unguided deploy: hero checked only, inner tabs broken */
+.metrics { grid-template-columns: repeat(4, 1fr); }
+/* Cell 1: "(Android/iOS/Flutter/Expo)" collides into Cell 2!
+   Navbar: 8 tiny monospace links + hidden mobile menu
+   Result: Shipped with text overlapping grid borders */`,
+      after: `/* DevForge: visual-readability-qa Bug-Hunter -> Fix Loop */
+1. Crawl ALL tabs + 1440px / 1024px / 360px viewports
+2. Emit ticket: .domain-metric-pill overflow (+34px) -> Dev Agent
+3. Fix: minmax(0, 1fr) + min-width: 0 + overflow-wrap: anywhere
+   + 5-link sans navbar + mobile drawer + 2-col <=1120px
+4. Re-crawl every tab & viewport -> 0 defects verified`,
+      delta: 'Result: Full-site QA crawler catches hidden tab/mobile collisions & loops back to dev agent until 0 defects remain',
     },
   ];
 
@@ -182,7 +351,7 @@ in under 1 second.`,
   renderCompare('ui');
 
   // =========================================================================
-  // 26 SKILLS DATA (Brain + Human Craft + Editorial Web Craft + 23 Domains)
+  // 32 SKILLS DATA (Brain + Human Craft + Visual QA + 5 Workflow/Eval + 24)
   // =========================================================================
   const SKILLS = [
     {
@@ -215,6 +384,22 @@ in under 1 second.`,
         '16 Prose tell blockers: bans delve/tapestry/elevate/seamless, negative parallelisms, Rule-of-Three & em-dash crutches',
         '12 Code tell blockers: deletes narrating comments, premature factories, silent catch blocks & dummy names',
         '8 Docs/Git tell blockers: Competitor Swap Test, verified commands & concise technical reviews',
+      ],
+    },
+    {
+      id: 'visual-readability-qa',
+      name: 'Visual Readability, Navbar & Bug-Hunter QA',
+      tier: 'core',
+      tokens: 900,
+      kb: 20,
+      summary: 'Full-site multi-tab & 3-viewport bug-hunter loop: catches text collisions, cell overflows, broken navbars & faint/tiny text, hands defect tickets to the dev agent, and re-audits to 0 defects.',
+      keywords: ['readability', 'font size', 'text not visible', 'contrast', 'visual qa', 'navbar', 'nav bar', 'mobile menu', 'text overflow', 'collision', 'bug hunter', 'viewport'],
+      ref: 'skills/visual-readability-qa/references/visual-qa-gates.md',
+      details: [
+        'Closed QA -> Dev Agent fix loop: crawls every section, tab, drawer & 3 viewports (1440/1024/360) during development until 0 defects remain',
+        'Collision & overflow detector: flags scrollWidth > clientWidth, sibling rect overlap & bare 1fr grid blowouts before deploy',
+        'Navbar craft gate: max 4-5 single-word sans-serif links, zero monospace nav clutter, <=72px height, scroll-spy & accessible mobile drawer',
+        'Hard floors & deploy hygiene: >=16px body, >=13px labels, AAA/AA+ contrast, cache-busted assets, valid _redirects & zero PII',
       ],
     },
     {
@@ -601,32 +786,112 @@ in under 1 second.`,
         'Zod structured outputs, SSE streaming, model fallbacks, golden CI evals & prompt-injection defense',
       ],
     },
+    {
+      id: 'skill-authoring',
+      name: 'Skill Authoring & Triggering Evals',
+      tier: 'core',
+      tokens: 800,
+      kb: 16,
+      summary: 'Authoring, token-budgeting, and benchmarking AgentSkills v1 SKILL.md modules with positive/negative trigger evals.',
+      keywords: ['skill authoring', 'skill.md', 'create skill', 'trigger eval', 'frontmatter', 'agentskills', 'eval skill'],
+      ref: 'skills/skill-authoring/references/skill-evals-and-spec.md',
+      details: [
+        'AgentSkills v1 frontmatter schema validation & strict L0/L1/L2/L3 token caps',
+        'Positive recall + negative precision trigger-eval matrices preventing false skill firing',
+        'Falsifiable rules over generic prose; zero vendor-only hooks in portable packs',
+        'Security scan + SPDX licence verification + SHA-256 checksum updates before release',
+      ],
+    },
+    {
+      id: 'git-workflow',
+      name: 'Git Lifecycle, Worktrees & Review Reception',
+      tier: 'core',
+      tokens: 750,
+      kb: 15,
+      summary: 'Git worktree isolation, atomic conventional commits, PR preparation, finishing branches & technical code-review rigor.',
+      keywords: ['git', 'worktree', 'git worktree', 'branch', 'rebase', 'merge conflict', 'pull request', 'receiving code review'],
+      ref: 'references/github-repositories/distilled-patterns.md',
+      details: [
+        'Isolated git worktrees for risky refactors and parallel subagent edits (verified gitignored)',
+        'Atomic commits, non-destructive history guards & pre-commit secret inspection',
+        '6-step technical code-review reception: verify before implementing; push back with proof when wrong',
+        'Full verification + clean diff review before merging, opening PRs, or tagging releases',
+      ],
+    },
+    {
+      id: 'browser-testing',
+      name: 'Browser Automation & Webapp QA',
+      tier: 'core',
+      tokens: 800,
+      kb: 16,
+      summary: 'Playwright & Cypress E2E testing, accessible locators, deterministic waiting, console/network/hydration traps & DevTools.',
+      keywords: ['browser testing', 'browser automation', 'webapp testing', 'playwright', 'cypress', 'e2e', 'devtools', 'hydration'],
+      ref: 'references/framework-guides/testing-and-qa-matrix.md',
+      details: [
+        'Accessible getByRole / getByLabel locators over brittle CSS/XPath selectors',
+        'Zero sleep/waitForTimeout calls; deterministic web-first assertions & response waits',
+        'Mandatory pageerror, console.error, hydration mismatch & failed 4xx/5xx asset traps',
+        'Multi-viewport keyboard/a11y verification & trace-on-first-retry CI diagnostics',
+      ],
+    },
+    {
+      id: 'subagent-orchestration',
+      name: 'Subagent Orchestration & Handoffs',
+      tier: 'core',
+      tokens: 800,
+      kb: 16,
+      summary: 'Parallel specialist dispatch, isolated worktrees, 5-field handoff briefs, closed dev-vs-QA review loops & single-agent fallback.',
+      keywords: ['subagent', 'multi-agent', 'parallel agents', 'swarm', 'delegation', 'handoff', 'orchestration'],
+      ref: 'core/multi-agent-orchestration.md',
+      details: [
+        'Delegation gate: stay single-agent on T1-T2; dispatch parallel subagents on independent T3-T5 slices',
+        '5-field brief contract: goal, owned files/worktree, frozen interfaces, verify command, compact output',
+        'Closed specialist loops: Dev -> Visual Bug-Hunter / Security Auditor -> Dev fix -> re-verify',
+        'Universal sequential phased fallback for hosts without native subagent spawning',
+      ],
+    },
+    {
+      id: 'requirements-grilling',
+      name: 'Requirements Grilling & Domain Modeling',
+      tier: 'core',
+      tokens: 750,
+      kb: 15,
+      summary: 'Focused pre-code assumption grilling, ubiquitous domain entities & invariants, state machines, and testable contracts.',
+      keywords: ['grill', 'grilling', 'interview', 'domain modeling', 'invariants', 'state machine', 'clarify requirements'],
+      ref: 'skills/brain/references/decision-checklists.md',
+      details: [
+        '3-5 sharp decision-forcing questions after reading everything already discoverable in the repo',
+        'Core domain aggregates, hard invariants, and explicit state machines (409 on illegal transitions)',
+        'Falsifiable Given/When/Then acceptance contracts covering happy, auth/abuse & idempotency paths',
+        'Freezes non-goals and constraints before scaffolding tables or endpoints',
+      ],
+    },
   ];
 
   const AGENTS = [
-    { id: 'claude-code', name: 'Claude Code', support: 'verified', project: '.claude/skills/uacms', global: '~/.claude/skills/uacms', companion: 'CLAUDE.md (optional)', defaultChecked: true },
-    { id: 'antigravity', name: 'Google Antigravity', support: 'verified', project: '.agents/skills/uacms', global: '~/.gemini/config/skills/uacms', companion: 'GEMINI.md (optional)', defaultChecked: true },
-    { id: 'cursor', name: 'Cursor', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.cursor/rules/uacms.mdc', defaultChecked: true },
-    { id: 'codex', name: 'OpenAI Codex', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
-    { id: 'gemini-cli', name: 'Gemini CLI', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'GEMINI.md (optional)', defaultChecked: false },
-    { id: 'github-copilot', name: 'GitHub Copilot', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.github/copilot-instructions.md (block)', defaultChecked: false },
-    { id: 'opencode', name: 'OpenCode', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
-    { id: 'windsurf', name: 'Windsurf', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.windsurf/rules/uacms.md', defaultChecked: false },
-    { id: 'cline', name: 'Cline', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.clinerules/uacms.md', defaultChecked: false },
-    { id: 'roo', name: 'Roo Code', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.roo/rules/uacms.md', defaultChecked: false },
-    { id: 'antigravity-cli', name: 'Antigravity CLI (agy)', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
-    { id: 'universal', name: 'Universal AgentSkills', support: 'verified', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
-    { id: 'continue', name: 'Continue', support: 'experimental', project: '.continue/skills/uacms', global: '~/.continue/skills/uacms', companion: '.continue/rules/uacms.md', defaultChecked: false },
-    { id: 'zed', name: 'Zed AI', support: 'experimental', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
+    { id: 'claude-code', name: 'Claude Code', support: 'verified', tierLabel: 'Verified Agent', project: '.claude/skills/uacms', global: '~/.claude/skills/uacms', companion: 'CLAUDE.md (optional)', defaultChecked: true },
+    { id: 'antigravity', name: 'Google Antigravity', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.gemini/config/skills/uacms', companion: 'GEMINI.md (optional)', defaultChecked: true },
+    { id: 'cursor', name: 'Cursor', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.cursor/rules/uacms.mdc', defaultChecked: true },
+    { id: 'codex', name: 'OpenAI Codex', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
+    { id: 'gemini-cli', name: 'Gemini CLI', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'GEMINI.md (optional)', defaultChecked: false },
+    { id: 'github-copilot', name: 'GitHub Copilot', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.github/copilot-instructions.md (block)', defaultChecked: false },
+    { id: 'opencode', name: 'OpenCode', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
+    { id: 'windsurf', name: 'Windsurf', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.windsurf/rules/uacms.md', defaultChecked: false },
+    { id: 'cline', name: 'Cline', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.clinerules/uacms.md', defaultChecked: false },
+    { id: 'roo', name: 'Roo Code', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: '.roo/rules/uacms.md', defaultChecked: false },
+    { id: 'antigravity-cli', name: 'Antigravity CLI (agy)', support: 'verified', tierLabel: 'Verified Agent', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
+    { id: 'continue', name: 'Continue', support: 'experimental', tierLabel: 'Experimental', project: '.continue/skills/uacms', global: '~/.continue/skills/uacms', companion: '.continue/rules/uacms.md', defaultChecked: false },
+    { id: 'zed', name: 'Zed AI', support: 'experimental', tierLabel: 'Experimental', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
+    { id: 'universal', name: 'Universal AgentSkills Format', support: 'verified', tierLabel: 'Open Standard', project: '.agents/skills/uacms', global: '~/.agents/skills/uacms', companion: 'AGENTS.md (optional)', defaultChecked: false },
   ];
 
   const PRESET_COUNTS = {
-    complete: { count: 26, kb: 545 },
-    'fullstack-web': { count: 22, kb: 460 },
-    'mobile-backend': { count: 17, kb: 370 },
-    'game-dev': { count: 15, kb: 330 },
-    'ai-security': { count: 16, kb: 355 },
-    'core-only': { count: 10, kb: 224 },
+    complete: { count: 32, kb: 641 },
+    'fullstack-web': { count: 28, kb: 556 },
+    'mobile-backend': { count: 23, kb: 466 },
+    'game-dev': { count: 21, kb: 426 },
+    'ai-security': { count: 22, kb: 451 },
+    'core-only': { count: 16, kb: 320 },
   };
 
   // =========================================================================
@@ -654,23 +919,23 @@ in under 1 second.`,
     {
       id: 'uiux',
       code: '01',
-      title: 'UI/UX, Human Craft & Editorial Web',
-      modules: ['ui-ux-engineering', 'human-craft', 'editorial-web-craft', 'accessibility'],
+      title: 'UI/UX, Human Craft & Visual QA',
+      modules: ['ui-ux-engineering', 'human-craft', 'visual-readability-qa', 'editorial-web-craft', 'accessibility'],
       reference: 'references/technology-guides/ui-ux-design-catalog.md',
       showUiUxShowcase: true,
       metrics: [
-        { num: '24', lbl: 'Matte Non-Neon Palettes' },
-        { num: '16', lbl: 'Curated Font Pairings' },
-        { num: '18', lbl: 'Visual Aesthetic Styles' },
-        { num: '52', lbl: 'AI-Tell Detectors Blocked' },
+        { num: '24', lbl: 'Matte Palettes' },
+        { num: '16', lbl: 'Font Pairings' },
+        { num: '52', lbl: 'AI-Tell Detectors' },
+        { num: '0', lbl: 'Visual Defect Gate' },
       ],
-      summary: 'Complete anti-AI-slop design library: 24 matte WCAG 2.2 AA palettes (zero AI purple/neon), 16 font pairings, 18 styles, 8 mandatory UI states, 52 visual/prose/code AI-tell checks, and creative monochrome editorial broadsheet patterns (zero 3D bloat).',
-      technologies: ['24 Matte Palettes', '16 Font Pairings', '18 Styles', '52 AI-Tell Detectors', '3-Layer CSS Tokens', '8 UI States', 'WCAG 2.2 AA', 'Numbered Rails & Code-Strip Bars', '10 SVG Diagrams & HTML Slides'],
+      summary: 'Complete anti-AI-slop design & full-site QA bug-hunter system: 24 matte WCAG 2.2 AA palettes (zero AI purple/neon), 16 font pairings, 18 styles, 52 AI-tell detectors, clean 4–5 link sans-serif navbars + mobile drawers, and an automated multi-tab/3-viewport collision & overflow crawler that loops defects back to the dev agent until 0 remain.',
+      technologies: ['24 Matte Palettes', '16 Font Pairings', '18 Styles', '52 AI-Tell Detectors', 'Full-Site Bug-Hunter Loop', 'Collision & Overflow Detection', 'Clean 4-5 Link Navbars', '>=13px Typography Floor', 'WCAG 2.2 AA/AAA Contrast'],
       whatItCovers: [
+        '<strong>Full-Site Bug-Hunter → Dev-Agent Fix Loop:</strong> Automatically crawls every tab, card, and viewport (1440px, 1024px, 360px) during development to catch text collisions, cell overflows, wrapped buttons, and broken navbars, handing exact defect tickets back to the dev agent until 0 defects remain.',
         '<strong>Zero AI Colors &amp; Zero Neon:</strong> Bans purple/violet gradients, neon cyan/lime halos, dark cyber-grids, and fake sparkle headings.',
-        '<strong>Editorial Creativity Without 3D:</strong> Uses numbered section rails, typographic code-strip data bars, Before/After proofs, and escalation ladders.',
-        '<strong>52 AI-Tell Detectors:</strong> Strips robotic writing ("delve", "elevate", "seamless", em-dash crutches, Rule-of-Three loops) and AI template layouts.',
-        '<strong>WCAG 2.2 AA Accessibility:</strong> >=4.5:1 text contrast, 44px tap targets, visible focus rings, modal focus trapping, and prefers-reduced-motion.',
+        '<strong>Navbar &amp; Readability Floors:</strong> Enforces 4–5 single-word sans-serif nav links, working mobile drawers, >=16px body, >=13px labels, and AAA/AA+ ink contrast.',
+        '<strong>52 AI-Tell Detectors &amp; Editorial Craft:</strong> Strips robotic copy and generic templates; builds numbered rails, code-strip bars, and Before/After proofs.',
       ],
       whatAgentDelivers: [
         'Calm, distinctive, human-authored interfaces that pass senior designer inspection.',
@@ -686,10 +951,10 @@ in under 1 second.`,
       modules: ['frontend-engineering', 'accessibility'],
       reference: 'references/technology-guides/web-frameworks.md',
       metrics: [
-        { num: '14', lbl: 'Web Frameworks & Primitives' },
-        { num: '3', lbl: 'Rendering Modes (SSG/SSR/CSR)' },
-        { num: '<2.5s', lbl: 'LCP Core Web Vital Budget' },
-        { num: '4', lbl: 'State Hierarchy Layers' },
+        { num: '14', lbl: 'Web Frameworks' },
+        { num: '3', lbl: 'SSG · SSR · CSR' },
+        { num: '<2.5s', lbl: 'LCP Vital Budget' },
+        { num: '4', lbl: 'State Layers' },
       ],
       showcaseTitle: 'Included Framework & Performance Playbooks (6 of 14 Stacks)',
       showcaseItems: [
@@ -722,10 +987,10 @@ in under 1 second.`,
       modules: ['backend-engineering', 'fullstack-engineering', 'api-integrations'],
       reference: 'references/technology-guides/backend-runtimes.md',
       metrics: [
-        { num: '16', lbl: 'Server Runtimes & Frameworks' },
-        { num: '5', lbl: 'API Protocols (REST/GQL/gRPC/WS/SSE)' },
-        { num: '4', lbl: 'Auth Standards (OAuth/OIDC/JWT/CSRF)' },
-        { num: 'RFC 9457', lbl: 'Uniform Error Envelope' },
+        { num: '16', lbl: 'Server Runtimes' },
+        { num: '5', lbl: 'API Protocols' },
+        { num: '4', lbl: 'Auth Standards' },
+        { num: 'RFC 9457', lbl: 'Uniform Errors' },
       ],
       showcaseTitle: 'Server Runtimes & Integration Blueprints (6 of 16 Stacks)',
       showcaseItems: [
@@ -758,10 +1023,10 @@ in under 1 second.`,
       modules: ['database-engineering', 'debugging-and-performance'],
       reference: 'references/technology-guides/databases-and-orms.md',
       metrics: [
-        { num: '11', lbl: 'Databases & ORMs Covered' },
-        { num: '5', lbl: 'Index Types (incl. pgvector)' },
-        { num: '4-Step', lbl: 'Zero-Downtime Migration' },
-        { num: 'RLS', lbl: 'Multi-Tenant Policy Hardening' },
+        { num: '11', lbl: 'Stores & ORMs' },
+        { num: '5', lbl: 'Index Types' },
+        { num: '4-Step', lbl: 'Safe Migrations' },
+        { num: 'RLS', lbl: 'Tenant Isolation' },
       ],
       showcaseTitle: 'Data Stores, Indexing & ORM Patterns (6 of 11 Technologies)',
       showcaseItems: [
@@ -794,10 +1059,10 @@ in under 1 second.`,
       modules: ['mobile-engineering', 'desktop-engineering'],
       reference: 'references/technology-guides/mobile-platforms.md',
       metrics: [
-        { num: '6', lbl: 'Mobile Stacks (Android/iOS/Flutter/Expo)' },
-        { num: '5', lbl: 'Desktop Toolkits (Electron/Tauri/Native)' },
-        { num: '60/120fps', lbl: 'Scroll & Frame Target' },
-        { num: '13', lbl: 'Store & IPC Hardening Controls' },
+        { num: '6', lbl: 'Mobile Stacks' },
+        { num: '5', lbl: 'Desktop Toolkits' },
+        { num: '60/120fps', lbl: 'Frame Target' },
+        { num: '13', lbl: 'Store & IPC Gates' },
       ],
       showcaseTitle: 'Native, Cross-Platform & Desktop Hardening Matrix',
       showcaseItems: [
@@ -830,10 +1095,10 @@ in under 1 second.`,
       modules: ['game-engineering', 'mobile-engineering'],
       reference: 'references/technology-guides/game-engines.md',
       metrics: [
-        { num: '8+', lbl: 'Major Engines (12-Engine Synthesis)' },
-        { num: '16.6ms', lbl: '60fps Frame Budget Discipline' },
-        { num: '14', lbl: 'Core Game Systems & Economy' },
-        { num: 'Server-Auth', lbl: 'Anti-Cheat Architecture' },
+        { num: '12', lbl: 'Game Engines' },
+        { num: '16.6ms', lbl: '60fps Budget' },
+        { num: '14', lbl: 'Game Systems' },
+        { num: 'Server-Auth', lbl: 'Anti-Cheat Model' },
       ],
       showcaseTitle: 'Multi-Engine Architecture & Optimization Matrix',
       showcaseItems: [
@@ -845,7 +1110,7 @@ in under 1 second.`,
         { name: 'Multiplayer, Saves & Anti-Cheat', badge: 'Fixed Timestep', desc: 'Authoritative hit/currency validation, client prediction, atomic checksummed saves, soak tests.' },
       ],
       summary: 'Deterministic fixed-timestep game architecture, zero-allocation hot loops, 3D rendering budgets, responsive game feel, server-authoritative multiplayer, and anti-cheat.',
-      technologies: ['Unity (URP/HDRP)', 'Unreal Engine 5', 'Godot 4', 'Phaser 3', 'Three.js', 'Babylon.js', 'Bevy (Rust ECS)', 'Roblox Studio (Luau)', 'Shaders & Physics', 'Multiplayer & Anti-Cheat'],
+      technologies: ['Unity (URP/HDRP)', 'Unreal Engine 5', 'Godot 4', 'Phaser 3', 'Three.js', 'Babylon.js', 'Bevy (Rust ECS)', 'Roblox Studio (Luau)', 'PixiJS', 'Defold', 'Cocos Creator', 'GameMaker'],
       whatItCovers: [
         '<strong>2D &amp; 3D Core Loops:</strong> Fixed-timestep physics accumulator with render interpolation, collision masks, object pooling, damped cameras.',
         '<strong>Mobile &amp; 3D Budgets:</strong> Draw-call batching, GPU instancing, LODs, ASTC/ETC2/KTX2 textures, thermal profiling.',
@@ -866,10 +1131,10 @@ in under 1 second.`,
       modules: ['ai-engineering', 'context-engineering'],
       reference: 'references/token-and-model-guides/llm-internals-and-context-budgeting.md',
       metrics: [
-        { num: '28', lbl: 'AI Disciplines (RAG/MCP/Evals)' },
-        { num: '19', lbl: 'Context & Token Mechanics' },
-        { num: '75–95%', lbl: 'Progressive Disclosure Savings' },
-        { num: '4-Level', lbl: 'L0 → L1 → L2 → L3 Loader' },
+        { num: '28', lbl: 'AI Disciplines' },
+        { num: '19', lbl: 'Context Rules' },
+        { num: '75–95%', lbl: 'Tokens Saved' },
+        { num: '4-Level', lbl: 'L0→L3 Loader' },
       ],
       showcaseTitle: 'LLM Internals, Progressive Disclosure & AI Production Matrix',
       showcaseItems: [
@@ -902,10 +1167,10 @@ in under 1 second.`,
       modules: ['security-engineering', 'code-review'],
       reference: 'references/security-standards/owasp-asvs-and-ai-security.md',
       metrics: [
-        { num: '24', lbl: 'OWASP, ASVS & AI Controls' },
-        { num: '0', lbl: 'Third-Party Scripts Executed' },
-        { num: '56', lbl: 'SHA-256 Verified Artifacts' },
-        { num: 'Multi-Phase', lbl: 'Verified Audit + Variant Scan' },
+        { num: '24', lbl: 'Security Controls' },
+        { num: '0', lbl: 'External Scripts' },
+        { num: '67', lbl: 'SHA-256 Artifacts' },
+        { num: 'Multi-Phase', lbl: 'Verified Audits' },
       ],
       showcaseTitle: 'Defense-in-Depth Security Controls Matrix',
       showcaseItems: [
@@ -935,13 +1200,13 @@ in under 1 second.`,
       id: 'qa-debug-devops',
       code: '09',
       title: 'Testing, Debugging, DevOps & Scaling',
-      modules: ['testing-and-qa', 'debugging-and-performance', 'devops-and-cloud', 'deployment-and-scaling'],
+      modules: ['testing-and-qa', 'browser-testing', 'debugging-and-performance', 'devops-and-cloud', 'deployment-and-scaling'],
       reference: 'references/deployment-guides/cloud-devops-and-scaling.md',
       metrics: [
-        { num: '14', lbl: 'QA & Testing Layers' },
-        { num: '9', lbl: 'Testing Tools (Vitest/Playwright/k6)' },
-        { num: '15', lbl: 'DevOps & Cloud Platforms' },
-        { num: '4-Phase', lbl: 'Root-Cause Debugging Loop' },
+        { num: '14', lbl: 'Testing Layers' },
+        { num: '9', lbl: 'QA Toolchains' },
+        { num: '15', lbl: 'Cloud Platforms' },
+        { num: '4-Phase', lbl: 'Root-Cause Loop' },
       ],
       showcaseTitle: 'QA, Observability & Production Infrastructure Matrix',
       showcaseItems: [
@@ -971,13 +1236,13 @@ in under 1 second.`,
       id: 'architecture-docs-craft',
       code: '10',
       title: 'Brain, Architecture, Review & Docs',
-      modules: ['brain', 'system-architecture', 'code-review', 'documentation-engineering', 'maintenance-and-modernization', 'planning-and-requirements'],
+      modules: ['brain', 'skill-authoring', 'git-workflow', 'subagent-orchestration', 'requirements-grilling', 'system-architecture', 'code-review', 'documentation-engineering'],
       reference: 'references/architecture-patterns/distributed-and-clean-architecture.md',
       metrics: [
-        { num: '5', lbl: 'Brain Principal-Engineer Pillars' },
-        { num: '8', lbl: 'Lifecycle Phases (Understand→Ship)' },
-        { num: '10', lbl: 'Multi-Agent Specialist Roles' },
-        { num: '12', lbl: 'Documentation & Diagram Formats' },
+        { num: '5', lbl: 'Brain Pillars' },
+        { num: '8', lbl: 'Lifecycle Phases' },
+        { num: '10', lbl: 'Agent Roles' },
+        { num: '12', lbl: 'Doc Formats' },
       ],
       showcaseTitle: 'Principal Engineering, Multi-Agent & Modernization Matrix',
       showcaseItems: [
@@ -1140,6 +1405,31 @@ in under 1 second.`,
       boost('ui-ux-engineering', 10);
       boost('editorial-web-craft', 9);
     }
+    if (/\b(nav ?bar|navigation bar|header|mobile menu|text not visible|font size|readability|contrast|visual qa|viewport|text overflow|collision|bug hunter|broken layout)\b/i.test(prompt)) {
+      boost('visual-readability-qa', 16);
+      boost('ui-ux-engineering', 9);
+      boost('accessibility', 8);
+    }
+    if (/\b(skill\.md|create a skill|write a skill|skill authoring|trigger eval|agentskills)\b/i.test(prompt)) {
+      boost('skill-authoring', 16);
+      boost('testing-and-qa', 6);
+    }
+    if (/\b(git worktree|worktrees?|rebase|merge conflict|pull request|receiving code review|finish branch)\b/i.test(prompt)) {
+      boost('git-workflow', 15);
+      boost('code-review', 8);
+    }
+    if (/\b(playwright|cypress|browser automation|webapp testing|browser test|hydration error|console error|flaky e2e)\b/i.test(prompt)) {
+      boost('browser-testing', 16);
+      boost('testing-and-qa', 8);
+    }
+    if (/\b(subagent|parallel agents|multi-?agent|agent team|swarm|handoff brief)\b/i.test(prompt)) {
+      boost('subagent-orchestration', 16);
+      boost('context-engineering', 8);
+    }
+    if (/\b(grill|grilling|domain model|state machine|invariants|clarify requirements)\b/i.test(prompt)) {
+      boost('requirements-grilling', 16);
+      boost('planning-and-requirements', 8);
+    }
 
     if (/\bslow.*query|postgres|postgresql\b/i.test(prompt)) {
       boost('database-engineering', 12);
@@ -1188,12 +1478,15 @@ in under 1 second.`,
            </ul>`
         : '';
 
+    const tokensSaved = Math.max(0, res.monolithTokens - res.activeTokens);
+    const estCostSaved = ((tokensSaved / 1_000_000) * 3).toFixed(3);
+
     out.innerHTML = `
       <div class="router-summary-grid">
-        <div class="stat-box"><span class="stat-box-label">Complexity</span><span class="stat-box-val">${escapeHtml(res.tier)} • ${escapeHtml(res.tierLabel)}</span></div>
+        <div class="stat-box"><span class="stat-box-label">Complexity</span><span class="stat-box-val">${escapeHtml(res.tier)} &middot; ${escapeHtml(res.tierLabel)}</span></div>
         <div class="stat-box"><span class="stat-box-label">Active Context</span><span class="stat-box-val">~${res.activeTokens.toLocaleString('en-US')} tok</span></div>
         <div class="stat-box"><span class="stat-box-label">Monolith Cost</span><span class="stat-box-val">~${res.monolithTokens.toLocaleString('en-US')} tok</span></div>
-        <div class="stat-box"><span class="stat-box-label">Tokens Saved</span><span class="stat-box-val">${res.savingsPct}% saved</span></div>
+        <div class="stat-box"><span class="stat-box-label">Heuristic Saved</span><span class="stat-box-val">${res.savingsPct}% (~$${estCostSaved}/turn)</span></div>
       </div>
       <span class="field-label">Routed Skill Modules (${res.selected.length})</span>
       <div class="tag-list">${skillTags}</div>
@@ -1205,18 +1498,37 @@ in under 1 second.`,
 
   const routerInput = document.getElementById('router-input');
   const routerRun = document.getElementById('router-run');
+  const routerShare = document.getElementById('router-share');
   if (routerInput && routerRun) {
+    const initialQ = new URLSearchParams(window.location.search).get('q');
+    if (initialQ) routerInput.value = initialQ;
     renderRouterResult(routerInput.value);
-    routerRun.addEventListener('click', () => renderRouterResult(routerInput.value));
+    const updateUrlAndRoute = (val) => {
+      renderRouterResult(val);
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('q', val.trim());
+        history.replaceState(null, '', u.toString());
+      } catch {
+        // ignore history error
+      }
+    };
+    routerRun.addEventListener('click', () => updateUrlAndRoute(routerInput.value));
     routerInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') renderRouterResult(routerInput.value);
+      if (e.key === 'Enter') updateUrlAndRoute(routerInput.value);
     });
     document.querySelectorAll('.chip[data-prompt]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prompt = btn.getAttribute('data-prompt') || '';
         routerInput.value = prompt;
-        renderRouterResult(prompt);
+        updateUrlAndRoute(prompt);
       });
+    });
+    bindCopy(routerShare, () => {
+      const u = new URL(window.location.href);
+      u.searchParams.set('q', routerInput.value.trim());
+      u.hash = 'router';
+      return u.toString();
     });
   }
 
@@ -1226,7 +1538,7 @@ in under 1 second.`,
   const skillsGrid = document.getElementById('skills-grid');
   const skillsSearch = document.getElementById('skills-search');
   let activeTier = 'all';
-  const expandedSkills = new Set(['brain', 'human-craft', 'editorial-web-craft', 'ui-ux-engineering']);
+  const expandedSkills = new Set(['brain', 'human-craft', 'visual-readability-qa', 'editorial-web-craft']);
 
   function renderSkills() {
     if (!skillsGrid) return;
@@ -1251,7 +1563,8 @@ in under 1 second.`,
     skillsGrid.innerHTML = filtered
       .map((s) => {
         const isOpen = expandedSkills.has(s.id);
-        const installCmd = `npx universal-ai-coding install --modules ${s.id} --all-detected --yes`;
+        const installCmd = `npx skills add SonyLucky7/devforge --skill ${s.id}`;
+        const rawUrl = `https://github.com/SonyLucky7/devforge/blob/main/skills/${s.id}/SKILL.md`;
         return `
         <article class="skill-card">
           <div class="skill-card-head">
@@ -1275,10 +1588,13 @@ in under 1 second.`,
               : ''
           }
           <div class="skill-meta">
-            <span>skills/${escapeHtml(s.id)} • ~${s.tokens} tok</span>
-            <button type="button" class="skill-expand-btn" data-toggle-skill="${escapeHtml(s.id)}" aria-expanded="${isOpen}">
-              ${isOpen ? 'Hide Details' : 'View Details'}
-            </button>
+            <span>skills/${escapeHtml(s.id)} &middot; ~${s.tokens} tok</span>
+            <span class="skill-meta-actions">
+              <a class="skill-source-link" href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">SKILL.md &#8599;</a>
+              <button type="button" class="skill-expand-btn" data-toggle-skill="${escapeHtml(s.id)}" aria-expanded="${isOpen}">
+                ${isOpen ? 'Hide Details' : 'View Details'}
+              </button>
+            </span>
           </div>
         </article>`;
       })
@@ -1322,7 +1638,7 @@ in under 1 second.`,
       (a) => `
       <tr>
         <td><strong>${escapeHtml(a.name)}</strong></td>
-        <td><span class="status-badge ${a.support}">${a.support}</span></td>
+        <td><span class="status-badge ${a.support}">${escapeHtml(a.tierLabel)}</span></td>
         <td><code>${escapeHtml(a.project)}</code></td>
         <td><code>${escapeHtml(a.global)}</code></td>
         <td><code>${escapeHtml(a.companion)}</code></td>
@@ -1331,7 +1647,7 @@ in under 1 second.`,
   }
 
   // =========================================================================
-  // 08 Interactive Terminal Command & Dynamic Install-Time Builder
+  // 08 Interactive Terminal Command & Dynamic Install-Time Builder (ALL 14)
   // =========================================================================
   const builderAgentsEl = document.getElementById('builder-agents');
   const builderScope = document.getElementById('builder-scope');
@@ -1348,7 +1664,7 @@ in under 1 second.`,
     const preset = builderPreset.value;
     const presetInfo = PRESET_COUNTS[preset] || PRESET_COUNTS.complete;
 
-    let cmd = 'npx universal-ai-coding install';
+    let cmd = 'node dist/installer/index.js install';
     if (scope === 'local-only') {
       cmd += ' --local-only';
     } else {
@@ -1369,36 +1685,116 @@ in under 1 second.`,
       }
     }
     const targetCount = Math.max(1, uniqueDirs.size);
-    const filesCount = (presetInfo.count + 26) * targetCount;
+    const filesCount = (presetInfo.count + 28) * targetCount;
     const diskKb = presetInfo.kb * targetCount;
     const estMs = Math.round(150 + filesCount * 8 + diskKb * 0.4);
     const estLabel = estMs < 1000 ? '< 1 second' : `~${Math.ceil(estMs / 1000)} seconds`;
 
     builderCommand.textContent = cmd;
     builderStats.innerHTML = `
-      <div><dt>Skills Enabled</dt><dd>${presetInfo.count} / 26</dd></div>
+      <div><dt>Skills Enabled</dt><dd>${presetInfo.count} / 32</dd></div>
       <div><dt>Deduplicated Targets</dt><dd>${targetCount} dir${targetCount === 1 ? '' : 's'}</dd></div>
       <div><dt>Estimated Size</dt><dd>~${diskKb} KB (${filesCount} files)</dd></div>
-      <div><dt>Estimated Install Time</dt><dd>${estLabel}</dd></div>
+      <div><dt>Estimated Local Write</dt><dd>${estLabel}</dd></div>
     `;
     builderAdvisory.textContent =
-      `Fast offline install (${estLabel}) — 0 external downloads needed. Every file is verified with SHA-256 checksums before writing.`;
+      `Run from a cloned SonyLucky7/devforge repo (or use \`npx skills add SonyLucky7/devforge\` directly). Zero external skill downloads; 67 SHA-256 checksums verified before write.`;
   }
 
   if (builderAgentsEl) {
-    builderAgentsEl.innerHTML = AGENTS.slice(0, 10)
-      .map(
-        (a) => `
+    builderAgentsEl.innerHTML = AGENTS.map(
+      (a) => `
           <label class="agent-check">
             <input type="checkbox" value="${a.id}" ${a.defaultChecked ? 'checked' : ''} />
             <span>${escapeHtml(a.name)}</span>
           </label>`
-      )
-      .join('');
+    ).join('');
     builderAgentsEl.addEventListener('change', updateBuilder);
     builderScope?.addEventListener('change', updateBuilder);
     builderPreset?.addEventListener('change', updateBuilder);
     updateBuilder();
   }
   bindCopy(builderCopy, () => builderCommand?.textContent || '');
+
+  // =========================================================================
+  // 09 Frequently Asked Questions (Straight Answers)
+  // =========================================================================
+  const FAQ_ITEMS = [
+    {
+      num: 'Q1',
+      title: 'Is universal-ai-coding published on npm yet?',
+      tag: 'Install status',
+      body: 'Not yet — the package name `universal-ai-coding` is verified available on npm, and v1.0.0 is packaged and CI-ready. Today you can install immediately from GitHub via `npx skills add SonyLucky7/devforge` (single or all skills) or run the interactive 7-step CLI by cloning `SonyLucky7/devforge` and running `npm install && npm run build && node dist/installer/index.js install`.',
+      rule: 'We never list an unpublished npm command as the sole hero install instruction.',
+    },
+    {
+      num: 'Q2',
+      title: 'Why do you say "0 scripts" when DevForge has a TypeScript CLI installer?',
+      tag: 'Security model',
+      body: 'All 32 skill payloads (`SKILL.md`, `core/`, `skills/`, `references/`) copied into your coding agents are 100% inert pure Markdown with zero bundled shell scripts, Python hooks, or postinstall code. The optional interactive CLI installer (`installer/`) is separate open-source TypeScript you can read and audit before running.',
+      rule: 'Enforced automatically on every commit by `scripts/security-audit.ts`.',
+    },
+    {
+      num: 'Q3',
+      title: 'How is the 75–92% context token saving calculated?',
+      tag: 'Methodology',
+      body: 'Calculated transparently in `installer/router.ts` (`estimateTokensHeuristic` at ~3.5 chars/token) comparing the active L1 router + 1–4 routed L2 modules (~3,800–4,600 tok) against loading the entire 32-skill + reference monolith (~45,700 tok) across all 15 scenarios in `tests/router/evaluation-15-scenarios.test.ts`. For real billing in AI apps, always use provider tokenizers.',
+      rule: 'Reproducible locally via `npm test`.',
+    },
+    {
+      num: 'Q4',
+      title: 'Does DevForge collect telemetry or overwrite my existing agent rules?',
+      tag: 'Privacy & safety',
+      body: 'Zero telemetry, zero analytics beacons, zero credential collection, and zero external network calls during install. Existing user files are automatically backed up before writes; shared files like `.github/copilot-instructions.md` use delimited managed blocks so your own instructions stay untouched.',
+      rule: 'Full uninstall removes ONLY manifest-tracked DevForge files and blocks.',
+    },
+    {
+      num: 'Q5',
+      title: 'How are the 52 upstream GitHub repositories licensed and attributed?',
+      tag: 'Licensing',
+      body: 'We audited live GitHub SPDX licenses across all 52 surveyed repos (`LICENCE_AUDIT.md`). Zero unlicensed or `CC-BY-SA-4.0` files are copied verbatim; all 32 DevForge skills are original MIT-licensed prose synthesizing documented engineering practices, with full credit in `ATTRIBUTION.md` and `THIRD_PARTY_NOTICES.md`.',
+      rule: 'Every file in the repository ships under MIT.',
+    },
+    {
+      num: 'Q6',
+      title: 'How do updates, local edits, and rollbacks work?',
+      tag: 'Lifecycle',
+      body: 'Run `update --check` to hash-check installed files against `uacms-manifest.json`. If you edited any managed skill locally, updates pause automatically instead of overwriting your changes unless you pass `--force` (which snapshots a fresh backup first). Any backup restores cleanly via `update --rollback <backupDir>`.',
+      rule: 'Verified end-to-end by `tests/installer/update.test.ts` and `backup-rollback.test.ts`.',
+    },
+  ];
+
+  const faqEl = document.getElementById('faq-list');
+  let activeFaq = 'Q1';
+
+  function renderFaq() {
+    if (!faqEl) return;
+    faqEl.innerHTML = FAQ_ITEMS.map((q) => {
+      const open = q.num === activeFaq;
+      return `
+      <div class="rung" role="listitem">
+        <button type="button" class="rung-btn" data-faq="${q.num}" aria-expanded="${open}">
+          <span class="rung-num">${q.num}</span>
+          <span class="rung-title">${escapeHtml(q.title)}</span>
+          <span class="rung-tag">${escapeHtml(q.tag)}</span>
+        </button>
+        ${
+          open
+            ? `<div class="rung-body">
+                <p>${escapeHtml(q.body)}</p>
+                <span class="rung-rule">${escapeHtml(q.rule)}</span>
+              </div>`
+            : ''
+        }
+      </div>`;
+    }).join('');
+    faqEl.querySelectorAll('[data-faq]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-faq');
+        activeFaq = activeFaq === id ? '' : id;
+        renderFaq();
+      });
+    });
+  }
+  renderFaq();
 })();

@@ -35,17 +35,24 @@ describe('Agent compatibility registry and skill catalog validation', () => {
     expect(getExperimentalAgents(registry).length).toBeGreaterThanOrEqual(1);
   });
 
-  it('validates all 26 modular domain skills (including brain, human-craft, editorial-web-craft) + root SKILL.md', () => {
+  it('validates all 32 modular domain skills (including brain, human-craft, visual-readability-qa, editorial-web-craft, and 5 workflow/eval skills) + root SKILL.md', () => {
     const catalog = loadSkillCatalog();
-    expect(catalog.modules).toHaveLength(26);
+    expect(catalog.modules).toHaveLength(32);
     expect(catalog.modules[0]?.id).toBe('brain');
     expect(catalog.modules[1]?.id).toBe('human-craft');
-    expect(catalog.modules[2]?.id).toBe('editorial-web-craft');
+    expect(catalog.modules[2]?.id).toBe('visual-readability-qa');
+    expect(catalog.modules[3]?.id).toBe('editorial-web-craft');
+    const ids = catalog.modules.map((m) => m.id);
+    expect(ids).toContain('skill-authoring');
+    expect(ids).toContain('git-workflow');
+    expect(ids).toContain('browser-testing');
+    expect(ids).toContain('subagent-orchestration');
+    expect(ids).toContain('requirements-grilling');
     expect(getSkillPresets(catalog).length).toBeGreaterThanOrEqual(5);
 
     const validation = validateSkillsRepository();
     expect(validation.errors).toEqual([]);
     expect(validation.valid).toBe(true);
-    expect(validation.checkedSkills).toBe(27);
+    expect(validation.checkedSkills).toBe(33);
   });
 });

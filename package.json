@@ -61,6 +61,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
     "dev": "tsx installer/index.ts",
     "start": "node dist/installer/index.js",
     "typecheck": "tsc --noEmit",

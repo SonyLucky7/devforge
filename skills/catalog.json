@@ -27,6 +27,18 @@
       "upstreamSources": ["blader/humanizer", "pbakaus/impeccable", "Leonxlnx/taste-skill", "Nutlope/hallmark", "DietrichGebert/ponytail"]
     },
     {
+      "id": "visual-readability-qa",
+      "name": "Visual Readability, Navbar & Bug-Hunter UI QA",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Full-site multi-tab & multi-viewport visual bug-hunter loop: catches text collisions, cell overflows, broken navbars, small/faint text, and deploy bugs, hands defect tickets to the dev agent, and re-audits to zero defects.",
+      "keywords": ["readability", "font size", "text not visible", "contrast", "visual qa", "navbar", "nav bar", "navigation bar", "header", "mobile menu", "text overflow", "collision", "overlapping text", "broken layout", "bug hunter", "viewport", "cache bust", "cloudflare pages", "ui qa", "pre-deploy ui", "typography floor"],
+      "references": ["skills/visual-readability-qa/references/visual-qa-gates.md"],
+      "estimatedTokens": 900,
+      "estimatedSizeKb": 20,
+      "upstreamSources": ["addyosmani/agent-skills", "ChromeDevTools/chrome-devtools-mcp", "pbakaus/impeccable"]
+    },
+    {
       "id": "editorial-web-craft",
       "name": "Editorial Web Craft (No 3D / No Neon)",
       "tier": "domain",
@@ -313,6 +325,66 @@
       "estimatedTokens": 750,
       "estimatedSizeKb": 15,
       "upstreamSources": ["DietrichGebert/ponytail", "mattpocock/skills", "addyosmani/agent-skills"]
+    },
+    {
+      "id": "skill-authoring",
+      "name": "Skill Authoring & Triggering Evals",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Authoring, auditing, and testing AgentSkills v1 SKILL.md modules: progressive-disclosure budgets, frontmatter schemas, positive/negative trigger evals, and security hygiene.",
+      "keywords": ["skill authoring", "write skill", "create skill", "skill.md", "trigger eval", "frontmatter", "agentskills", "eval skill", "skill spec"],
+      "references": ["skills/skill-authoring/references/skill-evals-and-spec.md"],
+      "estimatedTokens": 800,
+      "estimatedSizeKb": 16,
+      "upstreamSources": ["anthropics/skills", "obra/superpowers", "vercel-labs/skills"]
+    },
+    {
+      "id": "git-workflow",
+      "name": "Git Lifecycle, Worktrees & Review Reception",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Branch isolation with git worktrees, atomic commits, safe conflict resolution, PR preparation, finishing branches, and rigorous code-review feedback evaluation.",
+      "keywords": ["git", "worktree", "git worktree", "branch", "rebase", "merge conflict", "pull request", "pr", "commit", "receiving code review", "finish branch"],
+      "references": ["references/github-repositories/distilled-patterns.md"],
+      "estimatedTokens": 750,
+      "estimatedSizeKb": 15,
+      "upstreamSources": ["obra/superpowers", "mattpocock/skills", "addyosmani/agent-skills"]
+    },
+    {
+      "id": "browser-testing",
+      "name": "Browser Automation & Webapp QA",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Playwright and Cypress E2E webapp testing, accessible locators, deterministic waiting, console/network/hydration error traps, DevTools inspection, and CI trace artifacts.",
+      "keywords": ["browser testing", "browser automation", "webapp testing", "playwright", "cypress", "e2e", "devtools", "hydration", "console error", "flaky test", "locator"],
+      "references": ["references/framework-guides/testing-and-qa-matrix.md"],
+      "estimatedTokens": 800,
+      "estimatedSizeKb": 16,
+      "upstreamSources": ["anthropics/skills", "vercel-labs/agent-browser", "ChromeDevTools/chrome-devtools-mcp", "addyosmani/agent-skills"]
+    },
+    {
+      "id": "subagent-orchestration",
+      "name": "Subagent Orchestration & Handoffs",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Parallel specialist subagent dispatch, worktree isolation, 5-field handoff briefs, closed dev-vs-QA/security review loops, conflict resolution, and single-agent fallback.",
+      "keywords": ["subagent", "multi-agent", "parallel agents", "swarm", "delegation", "handoff", "orchestration", "agent team", "specialist roles"],
+      "references": ["core/multi-agent-orchestration.md"],
+      "estimatedTokens": 800,
+      "estimatedSizeKb": 16,
+      "upstreamSources": ["obra/superpowers", "msitarzewski/agency-agents", "muratcankoylan/Agent-Skills-for-Context-Engineering"]
+    },
+    {
+      "id": "requirements-grilling",
+      "name": "Requirements Grilling & Domain Modeling",
+      "tier": "core",
+      "defaultEnabled": true,
+      "summary": "Focused pre-code assumption grilling, ubiquitous domain entities and hard invariants, explicit state machines, and freezing falsifiable Given/When/Then acceptance contracts.",
+      "keywords": ["grill", "grilling", "interview", "domain modeling", "invariants", "state machine", "clarify requirements", "edge cases", "ambiguous spec"],
+      "references": ["skills/brain/references/decision-checklists.md"],
+      "estimatedTokens": 750,
+      "estimatedSizeKb": 15,
+      "upstreamSources": ["mattpocock/skills", "obra/superpowers", "github/spec-kit"]
     }
   ]
 }

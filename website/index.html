@@ -6,17 +6,27 @@
   <title>devforge — Universal AI Coding Master Skill (UACMS)</title>
   <meta
     name="description"
-    content="One installation. Brain (20+ year principal engineer), Human Craft (52 AI-tell detectors), Editorial Web Craft, and 23 specialist engineering skills across 14 coding agents. 100% offline."
+    content="One offline repository. 32 pure-Markdown AgentSkills v1 modules — Brain (20+ yr principal engineer), Human Craft (52 AI-tell checks), Full-Site Visual Bug-Hunter QA, and 29 specialist engineering skills across 11 verified agents, 2 experimental agents, and the open AgentSkills standard."
   />
-  <meta property="og:title" content="devforge — Universal AI Coding Master Skill" />
+  <link rel="canonical" href="https://devforge-8re.pages.dev/" />
+  <meta property="og:title" content="devforge — Universal AI Coding Master Skill (UACMS)" />
   <meta
     property="og:description"
-    content="26 modular Markdown skills, progressive-disclosure router saving 75-95% context tokens, 14 AI coding agents, zero third-party scripts."
+    content="32 modular pure-Markdown skills, progressive-disclosure router saving 75-92% context tokens (heuristic), 13 coding agents + open standard, MIT licensed."
   />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://devforge-8re.pages.dev/" />
+  <meta property="og:image" content="https://devforge-8re.pages.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="devforge — Universal AI Coding Master Skill" />
+  <meta name="twitter:description" content="One offline repo. 32 modular pure-Markdown skills for AI coding agents. MIT licensed." />
+  <meta name="twitter:image" content="https://devforge-8re.pages.dev/og-image.png" />
   <meta name="theme-color" content="#F7F5F0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141311'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='%23F7F5F0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -24,149 +34,249 @@
   <header class="site-header">
     <div class="wrap nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <img class="brand-logo logo-light" src="./assets/df-mark-light.png" alt="" width="30" height="30" />
+        <img class="brand-logo logo-dark" src="./assets/df-mark-dark.png" alt="" width="30" height="30" />
         <span class="brand-name">devforge</span>
-        <span class="brand-ver">v1.0.0</span>
+        <span class="brand-ver" aria-label="Version 1.0">v1.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#proof">Proof</a>
         <a href="#brain">Brain</a>
-        <a href="#compare">Before / After</a>
         <a href="#disciplines">Disciplines</a>
         <a href="#router">Router</a>
-        <a href="#skills">26 Skills</a>
-        <a href="#agents">14 Agents</a>
-        <a href="#install">Install</a>
+        <a href="#skills">Skills</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <a
-        class="btn btn-solid btn-sm"
-        href="https://github.com/SonyLucky7/devforge"
-        target="_blank"
-        rel="noopener noreferrer"
-      >GitHub</a>
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-btn"
+          aria-pressed="false"
+          aria-label="Toggle dark and light theme"
+        >Dark</button>
+        <a
+          class="btn btn-solid btn-nav"
+          href="https://github.com/SonyLucky7/devforge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >GitHub &#8599;</a>
+        <button
+          type="button"
+          id="nav-toggle"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >Menu</button>
+      </div>
     </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="wrap mobile-nav-inner">
+        <a href="#brain">Brain</a>
+        <a href="#compare">Compare &amp; Alternatives</a>
+        <a href="#disciplines">Disciplines</a>
+        <a href="#router">Live Router</a>
+        <a href="#skills">All 32 Skills</a>
+        <a href="#agents">Agent Matrix</a>
+        <a href="#install">Install Builder</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/SonyLucky7/devforge" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main-content">
-    <!-- OPENING EDITORIAL HERO (Zero 3D, Zero Neon, Zero Generic SaaS Clutter) -->
+    <!-- OPENING EDITORIAL HERO (Balanced 2-Column Broadsheet: Zero 3D, Zero Neon) -->
     <section id="top" class="hero">
-      <div class="wrap">
+      <div class="wrap hero-grid">
         <div class="hero-inner">
           <div class="hero-meta">
-            <span>26 modular skills</span>
-            <span aria-hidden="true">/</span>
-            <span>14 coding agents</span>
-            <span aria-hidden="true">/</span>
+            <span>32 modular skills</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>11 verified + 2 exp. agents</span>
+            <span aria-hidden="true">&middot;</span>
             <span>52 repos audited</span>
-            <span aria-hidden="true">/</span>
-            <span>0 external scripts</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>Pure Markdown skills</span>
           </div>
 
           <h1>One install. Every coding discipline.<br><em>Zero AI slop.</em></h1>
 
           <p class="hero-lead">
-            DevForge puts <strong>Brain</strong> (a 20+ year principal engineer orchestrator) and <strong>Human Craft</strong> (52 AI-tell detectors) above 24 specialist skills. Stored offline in one repository.
+            DevForge puts <strong>Brain</strong> (20+ yr principal engineer), <strong>Human Craft</strong> (52 AI-tell checks), and <strong>Full-Site Visual QA</strong> above 29 specialist skills. Stored offline in one MIT repo.
           </p>
 
+          <div class="install-mode-tabs" role="tablist" aria-label="Install method">
+            <button type="button" class="mode-tab active" data-install-mode="skills" role="tab" aria-selected="true">Skills CLI (works today)</button>
+            <button type="button" class="mode-tab" data-install-mode="git" role="tab" aria-selected="false">Full 7-Step CLI (GitHub)</button>
+            <button type="button" class="mode-tab" data-install-mode="npm" role="tab" aria-selected="false">npm (pre-publish)</button>
+          </div>
+
           <div class="hero-cmd-bar">
-            <code class="hero-cmd"><span class="prompt-sign">$</span> npx universal-ai-coding install</code>
+            <code id="hero-cmd-text" class="hero-cmd"><span class="prompt-sign">$</span> npx skills add SonyLucky7/devforge</code>
             <button
               type="button"
+              id="hero-cmd-copy"
               class="copy-btn"
-              data-copy="npx universal-ai-coding install"
               aria-label="Copy install command"
             >Copy</button>
           </div>
+          <p id="hero-cmd-note" class="hero-cmd-note">
+            Works immediately against GitHub via <code>vercel-labs/skills</code>. For the interactive 7-step installer, switch to the <strong>Full 7-Step CLI</strong> tab.
+          </p>
 
           <div class="hero-actions">
             <a class="btn btn-solid" href="#install">Configure Install</a>
-            <a class="btn btn-outline" href="#router">Test Live Router</a>
+            <a
+              class="btn btn-outline"
+              href="https://github.com/SonyLucky7/devforge/blob/main/SKILL.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Read SKILL.md &#8599;</a>
           </div>
         </div>
+
+        <aside class="hero-ledger" aria-label="Audited repository snapshot and provenance links">
+          <div class="ledger-head">
+            <span>Audited Snapshot</span>
+            <span>2026-12-24 &middot; MIT</span>
+          </div>
+          <dl class="ledger-rows">
+            <div class="ledger-row">
+              <dt><a href="https://github.com/SonyLucky7/devforge/blob/main/installer/router.ts" target="_blank" rel="noopener noreferrer">Heuristic context saved &#8599;</a></dt>
+              <dd>75&#8211;92% (L0&#8594;L3)</dd>
+            </div>
+            <div class="ledger-row">
+              <dt><a href="https://github.com/SonyLucky7/devforge/blob/main/SECURITY_AUDIT.md" target="_blank" rel="noopener noreferrer">Skill payload scripts &#8599;</a></dt>
+              <dd>0 (pure MD)</dd>
+            </div>
+            <div class="ledger-row">
+              <dt><a href="https://github.com/SonyLucky7/devforge/blob/main/scripts/compatibility-test.ts" target="_blank" rel="noopener noreferrer">Agent sandbox tests &#8599;</a></dt>
+              <dd>11 ver &middot; 2 exp &middot; 1 std</dd>
+            </div>
+            <div class="ledger-row">
+              <dt><a href="https://github.com/SonyLucky7/devforge/blob/main/tests/router/evaluation-15-scenarios.test.ts" target="_blank" rel="noopener noreferrer">Local Vitest &amp; checksums &#8599;</a></dt>
+              <dd>39/39 &middot; 67 SHA-256</dd>
+            </div>
+          </dl>
+          <div class="ledger-jumps">
+            <span class="ledger-jumps-title">Jump to evidence</span>
+            <a href="#proof"><span>01 Proof &amp; Methodology</span><span aria-hidden="true">&#8594;</span></a>
+            <a href="#compare"><span>03 Diffs &amp; Ecosystem Comparison</span><span aria-hidden="true">&#8594;</span></a>
+            <a href="#agents"><span>07 Agent Compatibility Matrix</span><span aria-hidden="true">&#8594;</span></a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- PLAIN-ENGLISH GLOSSARY BAR (Defines UACMS, L0-L3, T1-T5) -->
+      <div class="wrap">
+        <dl class="glossary-strip" aria-label="Plain-English terminology guide">
+          <div class="glossary-item">
+            <dt>UACMS</dt>
+            <dd><strong>Universal AI Coding Master Skill</strong> &#8212; one root router (<code>SKILL.md</code>) plus 32 modular domain skills.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>L0&#8211;L3 Loading</dt>
+            <dd><strong>4-step progressive disclosure</strong>: frontmatter (L0) &#8594; router (L1) &#8594; 1&#8211;4 skills (L2) &#8594; exact reference section (L3).</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>T1&#8211;T5 Tiers</dt>
+            <dd><strong>Task complexity tiers</strong>: T1 Trivial, T2 Focused, T3 Multi-Domain, T4 Phased Lifecycle, T5 Incident/Security.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- 01 PROOF: TYPOGRAPHIC CODE-STRIP COMPARISON BARS (NO CHART LIBS, NO NEON) -->
+    <!-- 01 PROOF & METHODOLOGY (EVERY NUMBER LINKED TO REAL TESTS & SOURCE) -->
     <section id="proof" class="sec">
       <div class="wrap editorial-grid">
         <div class="rail"><span class="rail-no">01</span>Proof</div>
         <div class="content">
-          <h2>Same coding agent. Same tasks.<br><em>Measured restraint.</em></h2>
+          <h2>Measured restraint.<br><em>Every number linked to source.</em></h2>
           <p class="lead">
-            Every comparison bar below is drawn purely in monospace code text. No chart library, no neon gradients, no invented benchmarks.
+            No invented marketing benchmarks. Token estimates use the calibrated <code>chars / 3.5</code> heuristic in <a class="inline-link" href="https://github.com/SonyLucky7/devforge/blob/main/installer/router.ts" target="_blank" rel="noopener noreferrer"><code>installer/router.ts</code></a> across all 32 modules + references, tested by 15 scenarios in <a class="inline-link" href="https://github.com/SonyLucky7/devforge/blob/main/tests/router/evaluation-15-scenarios.test.ts" target="_blank" rel="noopener noreferrer"><code>evaluation-15-scenarios.test.ts</code></a>.
           </p>
 
-          <div class="strip-chart" role="region" aria-label="Quantified engineering comparison">
-            <div class="strip-row" aria-label="Skill context tokens: 39,000 monolith versus 4,400 progressive disclosure, 89 percent saved">
+          <div class="strip-chart" role="region" aria-label="Quantified engineering methodology">
+            <div class="strip-row" aria-label="Heuristic context tokens: 45,700 monolith versus 4,400 focused route, 75 to 92 percent saved">
               <div class="strip-stat">
-                <strong>-89%</strong>
-                <span>Context tokens</span>
+                <strong>75&#8211;92%</strong>
+                <span>Heuristic savings</span>
               </div>
               <div class="strip-bars">
                 <div class="strip-bar strip-before" style="--w:100%">
-                  <span class="strip-text" aria-hidden="true">load_all_26_skills() + dump_15_guides() + paste_monolith_rules() + repeat_instructions() + context_rot_lost_in_middle()</span>
-                  <em>39,000 tok</em>
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">load_all_32_skills() + dump_17_guides() + paste_monolith_rules() + repeat_instructions() + lost_in_middle()</span>
+                  </div>
+                  <em>~45,700 tok</em>
                 </div>
-                <div class="strip-bar strip-after" style="--w:14%">
-                  <span class="strip-text" aria-hidden="true">L0→L1→L2→L3_route()</span>
-                  <em>4,400 tok</em>
+                <div class="strip-bar strip-after" style="--w:12%">
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">L0&#8594;L1&#8594;L2&#8594;L3_route()</span>
+                  </div>
+                  <em>~4,400 tok</em>
                 </div>
               </div>
             </div>
 
-            <div class="strip-row" aria-label="Executable third-party scripts: 37 of 52 upstream repositories versus 0 in DevForge">
+            <div class="strip-row" aria-label="Executable third-party scripts inside skills: 37 of 52 surveyed repositories versus 0 in DevForge skill payloads">
               <div class="strip-stat">
                 <strong>0</strong>
-                <span>External scripts</span>
+                <span>Skill-pack scripts</span>
               </div>
               <div class="strip-bars">
                 <div class="strip-bar strip-before" style="--w:71%">
-                  <span class="strip-text" aria-hidden="true">37_of_52_upstream_repos_contain_shell_python_hooks_postinstall_scripts_breaking_agent_portability()</span>
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">37_of_52_surveyed_repos_bundle_shell_python_hooks_or_postinstall_scripts_in_skill_trees()</span>
+                  </div>
                   <em>37 / 52 repos</em>
                 </div>
-                <div class="strip-bar strip-after" style="--w:4%">
-                  <span class="strip-text" aria-hidden="true">0</span>
-                  <em>0 scripts (pure Markdown)</em>
+                <div class="strip-bar strip-after" style="--w:5%">
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">0</span>
+                  </div>
+                  <em>0 in skills*</em>
                 </div>
               </div>
             </div>
 
-            <div class="strip-row" aria-label="Setup time: 45 minutes installing separate repositories versus 1 second single offline command">
+            <div class="strip-row" aria-label="Automated repository test gates: 39 Vitest assertions, 14 agent sandbox runs, 67 SHA-256 checksums, 0 npm advisories">
               <div class="strip-stat">
-                <strong>~1s</strong>
-                <span>Offline install</span>
+                <strong>39 / 39</strong>
+                <span>Local CI gates</span>
               </div>
               <div class="strip-bars">
-                <div class="strip-bar strip-before" style="--w:94%">
-                  <span class="strip-text" aria-hidden="true">manual_clone_46_repos() + resolve_conflicts() + debug_python_hooks() + edit_14_agent_configs_by_hand()</span>
-                  <em>~45 min manual</em>
-                </div>
-                <div class="strip-bar strip-after" style="--w:6%">
-                  <span class="strip-text" aria-hidden="true">uacms</span>
-                  <em>0.14s atomic write</em>
+                <div class="strip-bar strip-after" style="--w:86%">
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">39_vitest_passed + 33_skills_validated + 14_agent_sandboxes + 67_sha256_checksums + 0_npm_advisories</span>
+                  </div>
+                  <em>verified 12-24</em>
                 </div>
               </div>
             </div>
 
-            <div class="strip-row" aria-label="Verification status: 39 automated tests, 14 agent sandboxes, 56 SHA-256 checksums, 0 npm advisories">
+            <div class="strip-row" aria-label="Self-QA website audit: 0 sibling collisions, 0 page overflows, 0 wrapped desktop buttons across 19 tabs and 3 viewports">
               <div class="strip-stat">
-                <strong>100%</strong>
-                <span>Verified gates</span>
+                <strong>0 bugs</strong>
+                <span>Self-QA crawl</span>
               </div>
               <div class="strip-bars">
-                <div class="strip-bar strip-after" style="--w:82%">
-                  <span class="strip-text" aria-hidden="true">39/39_vitest_passed + 15_eval_scenarios + 14/14_agents_tested + 56_sha256_checksums + 0_npm_vulnerabilities</span>
-                  <em>all green</em>
+                <div class="strip-bar strip-after" style="--w:78%">
+                  <div class="strip-track">
+                    <span class="strip-text" aria-hidden="true">visual_readability_qa_crawl(1440x900, 1024x768, 360x800, all_tabs) => 0_collisions + 0_overflows</span>
+                  </div>
+                  <em>3 viewports</em>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="strip-legend">
-            <span><i class="swatch-dot dim"></i> Unguided / fragmented baseline</span>
-            <span><i class="swatch-dot dark"></i> DevForge (UACMS v1.0)</span>
+            <span><i class="swatch-dot dim"></i> Full-monolith / fragmented baseline</span>
+            <span><i class="swatch-dot dark"></i> DevForge v1.0 (*skills are pure Markdown; optional CLI installer in <code>installer/</code> is TypeScript)</span>
           </div>
         </div>
       </div>
@@ -179,7 +289,7 @@
         <div class="content">
           <h2>Stop jumping straight to code.<br><em>Think like a 20-year senior.</em></h2>
           <p class="lead">
-            Writing "act like a senior" alone does nothing. <code>skills/brain</code> and <code>skills/human-craft</code> enforce five concrete mechanisms: honest identity, a 9-step thinking loop, 6 experience rules, 52 AI-tell detectors, and persistent project memory (<code>.uacms/memory.md</code>).
+            Writing "act like a senior" alone does nothing. <code>skills/brain</code>, <code>skills/human-craft</code>, and <code>skills/visual-readability-qa</code> enforce a 9-step thinking loop, 6 experience rules, 52 AI-tell detectors, a full-site visual bug-hunter &#8594; dev-agent fix loop, and persistent memory (<code>.uacms/memory.md</code>).
           </p>
 
           <div id="brain-ladder" class="ladder" role="list"></div>
@@ -187,18 +297,64 @@
       </div>
     </section>
 
-    <!-- 03 BEFORE / AFTER: INTERACTIVE SIDE-BY-SIDE PROOF -->
+    <!-- 03 BEFORE / AFTER + HONEST ECOSYSTEM COMPARISON -->
     <section id="compare" class="sec">
       <div class="wrap editorial-grid">
-        <div class="rail"><span class="rail-no">03</span>Before / After</div>
+        <div class="rail"><span class="rail-no">03</span>Compare</div>
         <div class="content">
-          <h2>Raw AI guesses.<br><em>DevForge verifies.</em></h2>
+          <h2>Raw AI guesses.<br><em>DevForge verifies &#8212; and credits upstream.</em></h2>
           <p class="lead">
-            Switch scenarios below to inspect what an unguided agent typically outputs versus what Brain, Human Craft, and our specialist modules enforce.
+            Inspect concrete Before/After engineering diffs below, followed by an honest comparison against the major open-source skill ecosystems &#8212; including where each of them wins.
           </p>
 
           <div id="compare-tabs" class="seg-tabs" role="tablist" aria-label="Before and after scenarios"></div>
           <div id="compare-panel" class="compare-grid" role="tabpanel" aria-live="polite"></div>
+
+          <h3 class="subhead">Honest Ecosystem Comparison (Including Where Others Win)</h3>
+          <div class="table-scroll">
+            <table class="agent-table">
+              <thead>
+                <tr>
+                  <th scope="col">Project</th>
+                  <th scope="col">Model &amp; Portability</th>
+                  <th scope="col">Where It Wins</th>
+                  <th scope="col">Where DevForge Differs</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>obra/superpowers</strong></td>
+                  <td>Methodology plugin + hooks + skills</td>
+                  <td>Battle-tested TDD/plan hooks &amp; huge community adoption in Claude Code</td>
+                  <td>DevForge keeps all 32 skills 100% pure Markdown (no host-specific hooks) and adds UI/UX, games, mobile &amp; Visual QA</td>
+                </tr>
+                <tr>
+                  <td><strong>mattpocock/skills</strong></td>
+                  <td>Small composable engineering skills</td>
+                  <td>Ultra-focused TypeScript &amp; planning craft from a renowned author</td>
+                  <td>DevForge synthesizes grilling &amp; planning alongside full-stack, security, DB, mobile, and multi-agent routing in one pack</td>
+                </tr>
+                <tr>
+                  <td><strong>addyosmani/agent-skills</strong></td>
+                  <td>26 production web &amp; engineering skills</td>
+                  <td>Deep single-author authority on web performance, Core Web Vitals &amp; shipping</td>
+                  <td>DevForge adds Brain oversight, 52 AI-tell checks, Full-Site Visual Bug-Hunter QA, 12 game engines, and cross-agent installer</td>
+                </tr>
+                <tr>
+                  <td><strong>affaan-m/ECC</strong></td>
+                  <td>300+ skills, agents &amp; hooks library</td>
+                  <td>Massive catalog breadth if you want specialized per-framework plugin hooks</td>
+                  <td>DevForge avoids 300-skill token overload via 32 curated modules, progressive L0&#8594;L3 loading, and zero bundled scripts</td>
+                </tr>
+                <tr>
+                  <td><strong>DevForge (UACMS)</strong></td>
+                  <td>32 pure-MD skills + TS CLI installer</td>
+                  <td>One offline MIT repo, Brain + Human Craft + Bug-Hunter QA, 13-agent + standard setup</td>
+                  <td>New repository (launched 2026-12-24); npm release pending &#8212; verify directly via GitHub source &amp; Vitest suite</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -210,7 +366,7 @@
         <div class="content">
           <h2>Every discipline.<br><em>Down to exact specs.</em></h2>
           <p class="lead">
-            Inspect every domain tab below—including UI/UX's 24 matte non-neon palettes, 16 typography pairings, 18 aesthetic styles, and 52 AI-tell detectors, plus complete matrices for Frontend, Backend, Databases, Mobile, Desktop, 12 Game Engines, AI/Context, Security, QA, and DevOps.
+            Inspect every domain tab below &#8212; including UI/UX's 24 matte non-neon palettes, 16 font pairings, 52 AI-tell detectors, Full-Site Bug-Hunter QA, plus complete playbooks for Frontend, Backend, Databases, Mobile, Desktop, 12 Game Engines, AI/Context, Security, QA, and DevOps.
           </p>
 
           <div class="domain-explorer">
@@ -221,14 +377,14 @@
       </div>
     </section>
 
-    <!-- 05 LIVE SKILL ROUTER PLAYGROUND -->
+    <!-- 05 LIVE SKILL ROUTER PLAYGROUND + SHAREABLE URL + COST ESTIMATOR -->
     <section id="router" class="sec">
       <div class="wrap editorial-grid">
         <div class="rail"><span class="rail-no">05</span>Live Router</div>
         <div class="content">
           <h2>One prompt in.<br><em>Minimal skills out.</em></h2>
           <p class="lead">
-            Enter any engineering task to see how the router assigns complexity tier (T1–T5), selects only required modules, loads on-demand references, and saves context budget.
+            Test any engineering task to see its complexity tier (T1&#8211;T5), routed skill modules, on-demand reference guides, heuristic token savings, and illustrative per-turn input savings (at $3/1M input tokens &#8212; check live provider pricing).
           </p>
 
           <div class="panel">
@@ -242,14 +398,15 @@
                 placeholder="Type any software task..."
               />
               <button type="button" id="router-run" class="btn btn-solid">Route Task</button>
+              <button type="button" id="router-share" class="btn btn-outline">Copy Link</button>
             </div>
             <div class="preset-row" role="group" aria-label="Sample prompts">
               <button type="button" class="chip" data-prompt="Build an e-commerce website with Stripe payments">E-Commerce + Stripe</button>
-              <button type="button" class="chip" data-prompt="Audit my website and copy for AI tells and no neon colors">Human Craft Audit</button>
+              <button type="button" class="chip" data-prompt="Audit navbar layout, text overflow collisions, and AI tells before deploy">Bug-Hunter + Human Craft</button>
+              <button type="button" class="chip" data-prompt="Write Playwright browser automation tests with zero console errors">Playwright Browser QA</button>
+              <button type="button" class="chip" data-prompt="Create a SKILL.md module with positive and negative trigger evals">Skill Authoring + Evals</button>
+              <button type="button" class="chip" data-prompt="Use git worktree and orchestrate parallel subagents cleanly">Git Worktree + Subagents</button>
               <button type="button" class="chip" data-prompt="Audit an insecure API for SQL injection and IDOR">Security Audit</button>
-              <button type="button" class="chip" data-prompt="Develop a Unity 3D mobile game with in-app purchases">3D Mobile Game</button>
-              <button type="button" class="chip" data-prompt="Build a RAG application with an MCP server">RAG + MCP</button>
-              <button type="button" class="chip" data-prompt="Optimize a slow PostgreSQL query with high latency">Slow SQL Tuning</button>
             </div>
             <div id="router-output" class="router-output" aria-live="polite"></div>
           </div>
@@ -257,30 +414,30 @@
       </div>
     </section>
 
-    <!-- 06 ALL 26 SKILLS EXPLORER (EXPANDABLE WITH ONE-CLICK COPY COMMAND) -->
+    <!-- 06 ALL 32 SKILLS EXPLORER (EXPANDABLE + READ SKILL.MD + COPY COMMAND) -->
     <section id="skills" class="sec">
       <div class="wrap editorial-grid">
-        <div class="rail"><span class="rail-no">06</span>26 Skills</div>
+        <div class="rail"><span class="rail-no">06</span>32 Skills</div>
         <div class="content">
-          <h2>26 modular skills.<br><em>Inspect every single one.</em></h2>
+          <h2>32 modular skills.<br><em>Inspect every single one.</em></h2>
           <p class="lead">
-            Filter by tier or search by framework, database, engine, palette, or rule. Click any skill to inspect its exact coverage and copy its standalone install command.
+            Filter by tier or search by framework, database, engine, navbar QA, Playwright, worktrees, or evals. Expand any card to inspect exact coverage, copy its install command, or open its raw <code>SKILL.md</code> on GitHub.
           </p>
 
           <div class="skills-toolbar">
             <div class="seg-tabs" role="tablist" aria-label="Filter skills by tier">
-              <button type="button" class="tab-btn active" data-tier="all" role="tab" aria-selected="true">All (26)</button>
-              <button type="button" class="tab-btn" data-tier="core" role="tab" aria-selected="false">Core + Brain (10)</button>
+              <button type="button" class="tab-btn active" data-tier="all" role="tab" aria-selected="true">All (32)</button>
+              <button type="button" class="tab-btn" data-tier="core" role="tab" aria-selected="false">Core &amp; Meta (16)</button>
               <button type="button" class="tab-btn" data-tier="domain" role="tab" aria-selected="false">Domain (12)</button>
               <button type="button" class="tab-btn" data-tier="optional-heavy" role="tab" aria-selected="false">Specialized (4)</button>
             </div>
             <div class="search-wrap">
-              <label class="sr-only" for="skills-search">Search all 26 skills</label>
+              <label class="sr-only" for="skills-search">Search all 32 skills</label>
               <input
                 id="skills-search"
                 type="search"
                 class="text-input"
-                placeholder="Search Brain, AI tells, Palettes, Postgres, Unity, MCP..."
+                placeholder="Search Brain, Visual QA, Evals, Worktree, Playwright, Postgres..."
               />
             </div>
           </div>
@@ -290,22 +447,22 @@
       </div>
     </section>
 
-    <!-- 07 14 AGENTS COMPATIBILITY MATRIX -->
+    <!-- 07 HONEST COMPATIBILITY MATRIX (11 VERIFIED + 2 EXPERIMENTAL + 1 OPEN STANDARD) -->
     <section id="agents" class="sec">
       <div class="wrap editorial-grid">
-        <div class="rail"><span class="rail-no">07</span>14 Agents</div>
+        <div class="rail"><span class="rail-no">07</span>Agents</div>
         <div class="content">
-          <h2>14 coding agents.<br><em>Deduplicated paths.</em></h2>
+          <h2>11 verified agents. 2 experimental.<br><em>Plus the open AgentSkills standard.</em></h2>
           <p class="lead">
-            Auto-detected during install. Shared <code>.agents/skills</code> directories are written once cleanly; companion rule pointers preserve every existing user instruction and uninstall without collateral damage.
+            Every target below is tested in isolated install/idempotency/uninstall sandboxes (<a class="inline-link" href="https://github.com/SonyLucky7/devforge/blob/main/scripts/compatibility-test.ts" target="_blank" rel="noopener noreferrer"><code>compatibility-test.ts</code></a>, dated 2026-12-24). Experimental targets are labeled clearly; shared <code>.agents/skills</code> directories are deduplicated automatically.
           </p>
 
           <div class="table-scroll">
             <table class="agent-table">
               <thead>
                 <tr>
-                  <th scope="col">Agent</th>
-                  <th scope="col">Support</th>
+                  <th scope="col">Target</th>
+                  <th scope="col">Tier</th>
                   <th scope="col">Project Path</th>
                   <th scope="col">Global Path</th>
                   <th scope="col">Companion Adapter</th>
@@ -318,20 +475,20 @@
       </div>
     </section>
 
-    <!-- 08 INTERACTIVE INSTALLER & DYNAMIC TIME ESTIMATOR -->
+    <!-- 08 INTERACTIVE INSTALLER & DYNAMIC TIME ESTIMATOR (ALL 14 TARGETS) -->
     <section id="install" class="sec">
       <div class="wrap editorial-grid">
         <div class="rail"><span class="rail-no">08</span>Install</div>
         <div class="content">
-          <h2>One command.<br><em>Respects your agents and your time.</em></h2>
+          <h2>Configure your exact install.<br><em>All 14 targets supported.</em></h2>
           <p class="lead">
-            The interactive CLI auto-detects installed agents, lets you pick exact skills right in your terminal, estimates install duration upfront, backs up modified files, and rolls back cleanly on error.
+            Pick your target agents, scope, and skill bundle below. Every file is verified with SHA-256 checksums, backed up before writes, and cleanly uninstallable without touching user files.
           </p>
 
           <div class="builder-grid">
             <div class="panel">
               <fieldset class="fieldset">
-                <legend class="field-label">1. Target AI Coding Agents</legend>
+                <legend class="field-label">1. Target AI Coding Agents &amp; Standards (All 14)</legend>
                 <div id="builder-agents" class="toggle-grid"></div>
               </fieldset>
 
@@ -349,12 +506,12 @@
                 <div>
                   <label class="field-label" for="builder-preset">3. Skill Bundle</label>
                   <select id="builder-preset" class="select-input">
-                    <option value="complete">Complete Library (All 26 skills)</option>
-                    <option value="fullstack-web">Full-Stack Web &amp; Editorial (22 skills)</option>
-                    <option value="mobile-backend">Mobile + Backend &amp; APIs (17 skills)</option>
-                    <option value="game-dev">Game Development (15 skills)</option>
-                    <option value="ai-security">AI Engineering &amp; Security (16 skills)</option>
-                    <option value="core-only">Core + Brain + Human Craft (10 skills)</option>
+                    <option value="complete">Complete Library (All 32 skills)</option>
+                    <option value="fullstack-web">Full-Stack Web &amp; Editorial (28 skills)</option>
+                    <option value="mobile-backend">Mobile + Backend &amp; APIs (23 skills)</option>
+                    <option value="game-dev">Game Development (21 skills)</option>
+                    <option value="ai-security">AI Engineering &amp; Security (22 skills)</option>
+                    <option value="core-only">Core + Brain + QA + Workflows (16 skills)</option>
                   </select>
                 </div>
               </div>
@@ -362,7 +519,7 @@
 
             <div class="panel builder-out">
               <div class="panel-bar">
-                <span class="panel-bar-title">generated terminal command</span>
+                <span class="panel-bar-title">generated terminal command (run from cloned repo or after npm publish)</span>
                 <button type="button" id="builder-copy" class="copy-btn">Copy</button>
               </div>
               <pre class="builder-code"><code id="builder-command"></code></pre>
@@ -373,24 +530,41 @@
         </div>
       </div>
     </section>
+
+    <!-- 09 FREQUENTLY ASKED QUESTIONS (SAFETY, TELEMETRY, LICENCE, NPM STATUS) -->
+    <section id="faq" class="sec">
+      <div class="wrap editorial-grid">
+        <div class="rail"><span class="rail-no">09</span>FAQ</div>
+        <div class="content">
+          <h2>Straight answers.<br><em>Zero fine print.</em></h2>
+          <p class="lead">
+            Common engineering, security, licensing, and installation questions answered transparently.
+          </p>
+
+          <div id="faq-list" class="ladder" role="list"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">&gt;_</span>
-        <span>devforge — Universal AI Coding Master Skill (MIT)</span>
+        <img class="brand-logo logo-light" src="./assets/df-mark-light.png" alt="" width="24" height="24" />
+        <img class="brand-logo logo-dark" src="./assets/df-mark-dark.png" alt="" width="24" height="24" />
+        <span>devforge &#8212; Universal AI Coding Master Skill (MIT)</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/SonyLucky7/devforge" target="_blank" rel="noopener noreferrer">Repository</a>
-        <a href="https://github.com/SonyLucky7/devforge/blob/main/docs/installation.md" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://github.com/SonyLucky7/devforge/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
         <a href="https://github.com/SonyLucky7/devforge/blob/main/SECURITY_AUDIT.md" target="_blank" rel="noopener noreferrer">Security Audit</a>
         <a href="https://github.com/SonyLucky7/devforge/blob/main/LICENCE_AUDIT.md" target="_blank" rel="noopener noreferrer">Licence Audit</a>
+        <a href="./llms.txt">llms.txt</a>
         <a href="https://github.com/SonyLucky7/devforge/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=6" defer></script>
 </body>
 </html>

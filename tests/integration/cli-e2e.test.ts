@@ -37,9 +37,15 @@ describe('Compiled CLI end-to-end integration', () => {
     expect(agentsOut).toContain('experimental');
 
     const skillsOut = runCli(['list-skills'], sandbox);
-    expect(skillsOut).toContain('26 modules');
+    expect(skillsOut).toContain('32 modules');
     expect(skillsOut).toContain('brain');
     expect(skillsOut).toContain('human-craft');
+    expect(skillsOut).toContain('visual-readability-qa');
+    expect(skillsOut).toContain('skill-authoring');
+    expect(skillsOut).toContain('git-workflow');
+    expect(skillsOut).toContain('browser-testing');
+    expect(skillsOut).toContain('subagent-orchestration');
+    expect(skillsOut).toContain('requirements-grilling');
     expect(skillsOut).toContain('editorial-web-craft');
     expect(skillsOut).toContain('context-engineering');
 

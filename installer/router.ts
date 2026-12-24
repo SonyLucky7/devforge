@@ -148,6 +148,15 @@ const DOMAIN_RULES: RouteRule[] = [
     roles: ['UI/UX Designer', 'Frontend Engineer'],
   },
   {
+    pattern: /\b(nav ?bar|navigation bar|header layout|mobile menu|text not visible|font size|readability|visual qa|contrast check|viewport qa|text overflow|overlapping text|collision|bug hunter|broken layout)\b/i,
+    boostModules: [
+      { id: 'visual-readability-qa', weight: 16 },
+      { id: 'ui-ux-engineering', weight: 8 },
+      { id: 'accessibility', weight: 8 },
+    ],
+    roles: ['UI/UX Designer', 'Frontend Engineer', 'QA Engineer'],
+  },
+  {
     pattern: /\b(refactor|moderniz|legacy|strangler|tech(?:nical)? debt|upgrade dependencies)\b/i,
     boostModules: [
       { id: 'maintenance-and-modernization', weight: 13 },
@@ -160,6 +169,46 @@ const DOMAIN_RULES: RouteRule[] = [
     pattern: /\b(readme|changelog|openapi|documentation|runbook|adr|diagram|slides|humanize)\b/i,
     boostModules: [
       { id: 'documentation-engineering', weight: 12 },
+    ],
+    roles: ['Principal Architect'],
+  },
+  {
+    pattern: /\b(write a skill|create a skill|skill\.md|skill authoring|trigger eval|agentskills)\b/i,
+    boostModules: [
+      { id: 'skill-authoring', weight: 16 },
+      { id: 'testing-and-qa', weight: 6 },
+    ],
+    roles: ['Principal Architect', 'QA Engineer'],
+  },
+  {
+    pattern: /\b(git worktree|worktrees?|rebase|merge conflict|pull request|receiving code review|finish branch)\b/i,
+    boostModules: [
+      { id: 'git-workflow', weight: 15 },
+      { id: 'code-review', weight: 8 },
+    ],
+    roles: ['Code Reviewer'],
+  },
+  {
+    pattern: /\b(playwright|cypress|browser automation|webapp testing|browser test|hydration error|console error|flaky e2e)\b/i,
+    boostModules: [
+      { id: 'browser-testing', weight: 16 },
+      { id: 'testing-and-qa', weight: 8 },
+    ],
+    roles: ['QA Engineer', 'Frontend Engineer'],
+  },
+  {
+    pattern: /\b(subagent|parallel agents|multi-?agent|agent team|swarm|handoff brief|delegate tasks)\b/i,
+    boostModules: [
+      { id: 'subagent-orchestration', weight: 16 },
+      { id: 'context-engineering', weight: 8 },
+    ],
+    roles: ['Principal Architect'],
+  },
+  {
+    pattern: /\b(grill|grilling|domain model|state machine|invariants|clarify requirements|ambiguous spec)\b/i,
+    boostModules: [
+      { id: 'requirements-grilling', weight: 16 },
+      { id: 'planning-and-requirements', weight: 8 },
     ],
     roles: ['Principal Architect'],
   },

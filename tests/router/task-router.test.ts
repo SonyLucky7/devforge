@@ -49,6 +49,16 @@ describe('UACMS master skill router', () => {
     const ew = routeTask('Build a creative monochrome editorial web landing page with no 3d and no neon');
     expect(ew.modules.map((m) => m.id)).toContain('editorial-web-craft');
     expect(ew.references).toContain('skills/editorial-web-craft/references/creative-patterns.md');
+
+    const vqa = routeTask('Optimize navbar layout, fix text not visible, small font size, and contrast visual qa before deploy');
+    expect(vqa.modules.map((m) => m.id)).toContain('visual-readability-qa');
+    expect(vqa.references).toContain('skills/visual-readability-qa/references/visual-qa-gates.md');
+
+    expect(routeTask('Create a SKILL.md module with positive and negative trigger evals').modules.map((m) => m.id)).toContain('skill-authoring');
+    expect(routeTask('Use git worktree and evaluate incoming code review comments').modules.map((m) => m.id)).toContain('git-workflow');
+    expect(routeTask('Write Playwright browser automation tests with zero console errors').modules.map((m) => m.id)).toContain('browser-testing');
+    expect(routeTask('Orchestrate parallel subagents with clean handoff briefs').modules.map((m) => m.id)).toContain('subagent-orchestration');
+    expect(routeTask('Grill requirements and define core domain model invariants and state machines').modules.map((m) => m.id)).toContain('requirements-grilling');
   });
 
   it('respects progressive disclosure token budgets and enabled module subsets', () => {

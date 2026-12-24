@@ -1,0 +1,26 @@
+# devforge — Universal AI Coding Master Skill (UACMS)
+
+> One repository. 32 modular pure-Markdown AgentSkills v1 skills + root master router (`SKILL.md`). Compatible with 11 verified AI coding agents, 2 experimental agents, and the open AgentSkills standard. MIT Licensed. Zero telemetry.
+
+## Quick Install (Works Today)
+- Single skill / full repo via AgentSkills CLI: `npx skills add SonyLucky7/devforge`
+- Full interactive 7-step CLI from GitHub: `git clone https://github.com/SonyLucky7/devforge.git && cd devforge && npm install && npm run build && node dist/installer/index.js install`
+- Package name reserved for npm release: `universal-ai-coding` (`uacms`)
+
+## Key Terminology
+- **UACMS:** Universal AI Coding Master Skill — the master router + 32 modular domain skills.
+- **L0 -> L1 -> L2 -> L3:** 4-level progressive context loading (frontmatter -> root router -> 1-4 active skills -> exact on-demand reference section).
+- **T1 -> T5:** Task complexity classification (Trivial, Focused, Multi-Domain, Full Lifecycle Phased, Incident/Security).
+
+## Core Entrypoints
+- Root Master Router: https://github.com/SonyLucky7/devforge/blob/main/SKILL.md
+- Complete Skills Catalog (32 modules): https://github.com/SonyLucky7/devforge/blob/main/docs/skills-catalog.md
+- Agent Compatibility Matrix (11 verified + 2 experimental + 1 standard): https://github.com/SonyLucky7/devforge/blob/main/docs/supported-agents.md
+- Security Audit & Zero-Script Policy: https://github.com/SonyLucky7/devforge/blob/main/SECURITY_AUDIT.md
+- Licence Audit (52 surveyed repositories): https://github.com/SonyLucky7/devforge/blob/main/LICENCE_AUDIT.md
+- Automated Router & Evaluation Tests: https://github.com/SonyLucky7/devforge/blob/main/tests/router/evaluation-15-scenarios.test.ts
+
+## 32 Modular Skills
+- Core & Meta (16): brain, human-craft, visual-readability-qa, skill-authoring, git-workflow, browser-testing, subagent-orchestration, requirements-grilling, product-engineering, planning-and-requirements, system-architecture, security-engineering, testing-and-qa, debugging-and-performance, context-engineering, code-review
+- Domain (12): editorial-web-craft, frontend-engineering, backend-engineering, fullstack-engineering, ui-ux-engineering, api-integrations, database-engineering, devops-and-cloud, deployment-and-scaling, documentation-engineering, accessibility, maintenance-and-modernization
+- Specialized (4): mobile-engineering, desktop-engineering, game-engineering, ai-engineering

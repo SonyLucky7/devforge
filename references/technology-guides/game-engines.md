@@ -34,3 +34,9 @@ Load ONLY the section matching your game's engine and genre.
 ## 6. Bevy (Rust) & Roblox Studio (Luau)
 - **Bevy (ECS):** Model data as small `Component`s, global singletons as `Resource`s, decoupled communication as `Event`s, and order `System`s explicitly into deterministic `SystemSet`s (`FixedUpdate` vs `Update`).
 - **Roblox Studio (Luau):** Strict client/server split (`ServerScriptService` vs `StarterPlayerScripts`), validate every `RemoteEvent`/`RemoteFunction` argument type, range, cooldown, and ownership server-side, and use `DataStoreService` with `UpdateAsync` + session locking to prevent item duplication exploits.
+
+## 7. Supplementary 2D / Web / Cross-Platform Engines (Completing the 12-Engine Matrix)
+- **PixiJS (2D WebGL/WebGPU):** Batch sprites with shared texture atlases, destroy unused textures/containers explicitly, and decouple simulation ticks from Pixi's render ticker.
+- **Defold (Lua):** Communicate between collections via typed message passing (`msg.post`), pre-allocate factories for zero-GC spawning, and leverage tiny native HTML5/mobile bundle sizes.
+- **Cocos Creator (TypeScript):** Pool instantiated prefabs, use component lifecycle hooks (`onLoad`/`start`/`onDestroy`) cleanly, and compress atlas assets per platform target.
+- **GameMaker (GML):** Keep entity logic modular via structs and scripts rather than sprawling step events, separate collision masks from animated sprites, and target fixed room speeds.
